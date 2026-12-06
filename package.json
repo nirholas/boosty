@@ -42,12 +42,17 @@
   "packageManager": "pnpm@8.15.0",
   "pnpm": {
     "overrides": {
-      "mongoose@8.24.8": "^8.24.10",
-      "minimatch@11.0.6": "^11.0.7",
-      "hono@4.13.13": "^4.13.16",
-      "@hono/node-server@2.1.4": "^2.1.6",
+      "minimatch@^11": "^11.0.10",
+      "glob@^7": "^14.0.6",
+      "glob@^8": "^14.0.6",
+      "cross-spawn@^7": "^7.1.1",
+      "mongoose@^8": "^8.24.10",
+      "ws@^7": "^7.5.14",
+      "ws@^8": "^8.23.0",
+      "hono@^4": "^4.13.16",
+      "@hono/node-server@^2": "^2.1.6",
       "@grpc/grpc-js@1": "^1.14.5",
-      "@hono/node-server@1": "^2.1.3",
+      "@hono/node-server@1": "^2.1.6",
       "@vitest/mocker@2": "^4.1.12",
       "body-parser@1": "^1.20.9",
       "body-parser@2": "^2.4.0",
@@ -64,11 +69,11 @@
       "fastify@4": "^5.12.5",
       "find-my-way@8": "^9.7.0",
       "handlebars@4": "^4.7.10",
-      "hono@4": "^4.13.11",
+      "hono@4": "^4.13.16",
       "ip-address@10": "^10.7.4",
       "js-yaml@3": "^3.15.2",
       "js-yaml@4": "^4.3.2",
-      "minimatch@9": "^11.0.1",
+      "minimatch@9": "^11.0.10",
       "protobufjs@6": "^7.6.3",
       "proxy-addr@2": "^2.0.8",
       "qs@6": "^6.16.1",
@@ -84,8 +89,8 @@
       "vitest@1": "^4.1.11",
       "vitest@2": "^4.1.11",
       "jayson@4": "^5.0.0",
-      "minimatch@>=7.0.0 <11.0.1": "^11.0.1",
-      "mongoose@8": "^8.24.8"
+      "minimatch@>=7.0.0 <11.0.1": "^11.0.10",
+      "mongoose@8": "^8.24.10"
     }
   }
 }
