@@ -5,6 +5,10 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  mongoose@8.24.8: ^8.24.10
+  minimatch@11.0.6: ^11.0.7
+  hono@4.13.13: ^4.13.16
+  '@hono/node-server@2.1.4': ^2.1.6
   '@grpc/grpc-js@1': ^1.14.5
   '@hono/node-server@1': ^2.1.3
   '@vitest/mocker@2': ^4.1.12
@@ -1778,6 +1782,15 @@ packages:
       yargs: 17.7.3
     dev: false
 
+  /@hono/node-server@2.1.11(hono@4.13.13):
+    resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      hono: ^4.13.11
+    dependencies:
+      hono: 4.13.13
+    dev: false
+
   /@hono/node-server@2.1.4(hono@4.13.13):
     resolution: {integrity: sha512-2g1qeHl4BduwDn6L8nkAvDrPUWPMlkQ//a5NhP/zIyaXKMjZNRV+cG9Csu+BiJFf6+68pqzjf4Hi5sJGKHuS1g==}
     engines: {node: '>=20'}
@@ -1785,6 +1798,7 @@ packages:
       hono: ^4.13.11
     dependencies:
       hono: 4.13.13
+    dev: true
 
   /@hono/zod-validator@0.2.2(hono@4.13.13)(zod@3.25.76):
     resolution: {integrity: sha512-dSDxaPV70Py8wuIU2QNpoVEIOSzSXZ/6/B/h4xA7eOMz7+AarKTSGV8E6QwrdcCbBLkpqfJ4Q2TmBO0eP1tCBQ==}
@@ -2530,7 +2544,7 @@ packages:
       '@cfworker/json-schema':
         optional: true
     dependencies:
-      '@hono/node-server': 2.1.4(hono@4.13.13)
+      '@hono/node-server': 2.1.11(hono@4.13.13)
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       content-type: 1.0.5

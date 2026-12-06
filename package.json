@@ -42,6 +42,10 @@
   "packageManager": "pnpm@8.15.0",
   "pnpm": {
     "overrides": {
+      "mongoose@8.24.8": "^8.24.10",
+      "minimatch@11.0.6": "^11.0.7",
+      "hono@4.13.13": "^4.13.16",
+      "@hono/node-server@2.1.4": "^2.1.6",
       "@grpc/grpc-js@1": "^1.14.5",
       "@hono/node-server@1": "^2.1.3",
       "@vitest/mocker@2": "^4.1.12",
