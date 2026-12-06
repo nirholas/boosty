@@ -14,6 +14,7 @@ import {
   boolean,
   index,
 } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
 
 /**
  * Master wallets table
@@ -52,7 +53,7 @@ export const wallets = pgTable(
     createdAt: timestamp('created_at').defaultNow().notNull(),
     lastUsedAt: timestamp('last_used_at'),
     totalTrades: integer('total_trades').default(0).notNull(),
-    totalVolumeSol: bigint('total_volume_sol', { mode: 'bigint' }).default(BigInt(0)).notNull(),
+    totalVolumeSol: bigint('total_volume_sol', { mode: 'bigint' }).default(sql`0`).notNull(),
     isActive: boolean('is_active').default(true).notNull(),
   },
   (table) => ({

@@ -69,7 +69,7 @@ describe('Risk Utilities', () => {
 
       const result = calculateRiskScore(pool);
 
-      expect(result.warnings.some(w => w.includes('high APY'))).toBe(true);
+      expect(result.warnings.some(w => /high apy/i.test(w))).toBe(true);
     });
 
     it('should include warnings for low TVL', () => {

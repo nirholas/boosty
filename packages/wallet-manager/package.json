@@ -40,7 +40,7 @@
     "@types/node": "^20.19.43",
     "@types/pg": "^8.20.3",
     "@types/uuid": "^9.0.8",
-    "drizzle-kit": "^0.20.18",
+    "drizzle-kit": "^0.31.11",
     "ts-node": "^10.9.2",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",

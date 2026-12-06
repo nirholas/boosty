@@ -47,7 +47,10 @@ describe('DefiLlamaClient', () => {
 
       const result = await client.getYields();
 
-      expect(mockFetch).toHaveBeenCalledWith('https://yields.llama.fi/pools');
+      expect(mockFetch).toHaveBeenCalledWith(
+        'https://yields.llama.fi/pools',
+        expect.objectContaining({ headers: expect.objectContaining({ Accept: 'application/json' }) })
+      );
       expect(result).toHaveLength(2);
       expect(result[0].pool).toBe('pool-1');
     });
@@ -67,13 +70,18 @@ describe('DefiLlamaClient', () => {
     });
 
     it('should throw on API error', async () => {
-      mockFetch.mockResolvedValueOnce({
+      jest.useFakeTimers();
+      mockFetch.mockResolvedValue({
         ok: false,
         status: 500,
         statusText: 'Internal Server Error',
       });
 
-      await expect(client.getYields()).rejects.toThrow('DeFiLlama API error');
+      const assertion = expect(client.getYields()).rejects.toThrow('API error: 500 Internal Server Error');
+      await jest.runAllTimersAsync();
+      await assertion;
+      expect(mockFetch).toHaveBeenCalledTimes(3);
+      jest.useRealTimers();
     });
   });
 
@@ -121,7 +129,10 @@ describe('DefiLlamaClient', () => {
 
       const result = await client.getHistory('pool-1');
 
-      expect(mockFetch).toHaveBeenCalledWith('https://yields.llama.fi/chart/pool-1');
+      expect(mockFetch).toHaveBeenCalledWith(
+        'https://yields.llama.fi/chart/pool-1',
+        expect.objectContaining({ headers: expect.objectContaining({ Accept: 'application/json' }) })
+      );
       expect(result).toHaveLength(2);
     });
   });

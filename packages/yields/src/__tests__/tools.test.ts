@@ -2,18 +2,18 @@
  * Tests for yield tools
  */
 
-import { getTopYields } from '../../tools/getTopYields';
-import { getPoolDetails } from '../../tools/getPoolDetails';
-import { getYieldHistory } from '../../tools/getYieldHistory';
-import { compareYields } from '../../tools/compareYields';
-import { getStablecoinYields } from '../../tools/getStablecoinYields';
-import { getLPYields } from '../../tools/getLPYields';
-import { estimateReturns } from '../../tools/estimateReturns';
-import { getRiskAssessment } from '../../tools/getRiskAssessment';
-import { defiLlamaClient } from '../../apis/defillama';
+import { getTopYields } from '../tools/getTopYields';
+import { getPoolDetails } from '../tools/getPoolDetails';
+import { getYieldHistory } from '../tools/getYieldHistory';
+import { compareYields } from '../tools/compareYields';
+import { getStablecoinYields } from '../tools/getStablecoinYields';
+import { getLPYields } from '../tools/getLPYields';
+import { estimateReturns } from '../tools/estimateReturns';
+import { getRiskAssessment } from '../tools/getRiskAssessment';
+import { defiLlamaClient } from '../apis/defillama';
 
 // Mock the DeFiLlama client
-jest.mock('../../apis/defillama', () => ({
+jest.mock('../apis/defillama', () => ({
   defiLlamaClient: {
     getYields: jest.fn(),
     getPool: jest.fn(),
@@ -189,13 +189,13 @@ describe('Yield Tools', () => {
 
     it('should throw error for empty pool list', async () => {
       await expect(compareYields({ poolIds: [] }))
-        .rejects.toThrow('poolIds array is required');
+        .rejects.toThrow('At least 2 pools are required for comparison');
     });
 
     it('should throw error for too many pools', async () => {
       const manyPools = Array(11).fill('pool-1');
       await expect(compareYields({ poolIds: manyPools }))
-        .rejects.toThrow('Maximum 10 pools');
+        .rejects.toThrow('Maximum 10 pools can be compared at once');
     });
   });
 
@@ -233,7 +233,7 @@ describe('Yield Tools', () => {
 
     it('should throw error for missing tokens', async () => {
       await expect(getLPYields({ token0: '', token1: 'USDC' }))
-        .rejects.toThrow('Both token0 and token1 are required');
+        .rejects.toThrow('token0 is required and must be a string');
     });
   });
 
