@@ -7,13 +7,17 @@ import { getApprovalsSchema, getApprovalsDefinition } from '../tools/getApproval
 
 // Mock the lib modules
 vi.mock('../lib', () => ({
-  HttpClient: vi.fn().mockImplementation(() => ({
-    get: vi.fn().mockResolvedValue({ data: { result: [] } }),
-  })),
-  Cache: vi.fn().mockImplementation(() => ({
-    get: vi.fn().mockReturnValue(null),
-    set: vi.fn(),
-  })),
+  HttpClient: vi.fn(function () {
+    return {
+      get: vi.fn().mockResolvedValue({ data: { result: [] } }),
+    };
+  }),
+  Cache: vi.fn(function () {
+    return {
+      get: vi.fn().mockReturnValue(null),
+      set: vi.fn(),
+    };
+  }),
 }));
 
 describe('getApprovals', () => {

@@ -2,6 +2,14 @@
  * Tools index - export all wallet tools
  */
 
+import { getWalletPortfolio, getWalletPortfolioDefinition } from './getWalletPortfolio';
+import { getTokenBalances, getTokenBalancesDefinition } from './getTokenBalances';
+import { getNFTs, getNFTsDefinition } from './getNFTs';
+import { getDeFiPositions, getDeFiPositionsDefinition } from './getDeFiPositions';
+import { getApprovals, getApprovalsDefinition } from './getApprovals';
+import { getWalletHistory, getWalletHistorySchema } from './getWalletHistory';
+import { resolveENS, resolveENSSchema } from './resolveENS';
+
 export {
   getWalletPortfolio,
   getWalletPortfolioDefinition,
@@ -56,11 +64,11 @@ export {
 
 // All tool definitions for registration
 export const walletToolDefinitions = [
-  { definition: require('./getWalletPortfolio').getWalletPortfolioDefinition, handler: require('./getWalletPortfolio').getWalletPortfolio },
-  { definition: require('./getTokenBalances').getTokenBalancesDefinition, handler: require('./getTokenBalances').getTokenBalances },
-  { definition: require('./getNFTs').getNFTsDefinition, handler: require('./getNFTs').getNFTs },
-  { definition: require('./getDeFiPositions').getDeFiPositionsDefinition, handler: require('./getDeFiPositions').getDeFiPositions },
-  { definition: require('./getApprovals').getApprovalsDefinition, handler: require('./getApprovals').getApprovals },
-  { definition: { name: 'getWalletHistory', schema: require('./getWalletHistory').getWalletHistorySchema }, handler: require('./getWalletHistory').getWalletHistory },
-  { definition: { name: 'resolveENS', schema: require('./resolveENS').resolveENSSchema }, handler: require('./resolveENS').resolveENS },
+  { definition: getWalletPortfolioDefinition, handler: getWalletPortfolio },
+  { definition: getTokenBalancesDefinition, handler: getTokenBalances },
+  { definition: getNFTsDefinition, handler: getNFTs },
+  { definition: getDeFiPositionsDefinition, handler: getDeFiPositions },
+  { definition: getApprovalsDefinition, handler: getApprovals },
+  { definition: { name: 'getWalletHistory', schema: getWalletHistorySchema }, handler: getWalletHistory },
+  { definition: { name: 'resolveENS', schema: resolveENSSchema }, handler: resolveENS },
 ];

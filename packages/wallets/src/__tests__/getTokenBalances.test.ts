@@ -7,13 +7,17 @@ import { getTokenBalancesSchema, getTokenBalancesDefinition } from '../tools/get
 
 // Mock the lib modules
 vi.mock('../lib', () => ({
-  HttpClient: vi.fn().mockImplementation(() => ({
-    get: vi.fn().mockResolvedValue({ data: {} }),
-  })),
-  Cache: vi.fn().mockImplementation(() => ({
-    get: vi.fn().mockReturnValue(null),
-    set: vi.fn(),
-  })),
+  HttpClient: vi.fn(function () {
+    return {
+      get: vi.fn().mockResolvedValue({ data: {} }),
+    };
+  }),
+  Cache: vi.fn(function () {
+    return {
+      get: vi.fn().mockReturnValue(null),
+      set: vi.fn(),
+    };
+  }),
 }));
 
 // Mock the API clients

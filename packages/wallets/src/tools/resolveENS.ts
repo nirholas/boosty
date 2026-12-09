@@ -182,7 +182,6 @@ async function resolveAddressToName(address: string): Promise<string | null> {
     }
     
     // Decode string from ABI
-    const offset = parseInt(result.slice(2, 66), 16);
     const length = parseInt(result.slice(66, 130), 16);
     const nameHex = result.slice(130, 130 + length * 2);
     

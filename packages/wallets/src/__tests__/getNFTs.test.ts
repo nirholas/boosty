@@ -7,13 +7,17 @@ import { getNFTsSchema, getNFTsDefinition } from '../tools/getNFTs';
 
 // Mock the lib modules
 vi.mock('../lib', () => ({
-  HttpClient: vi.fn().mockImplementation(() => ({
-    get: vi.fn().mockResolvedValue({ data: {} }),
-  })),
-  Cache: vi.fn().mockImplementation(() => ({
-    get: vi.fn().mockReturnValue(null),
-    set: vi.fn(),
-  })),
+  HttpClient: vi.fn(function () {
+    return {
+      get: vi.fn().mockResolvedValue({ data: {} }),
+    };
+  }),
+  Cache: vi.fn(function () {
+    return {
+      get: vi.fn().mockReturnValue(null),
+      set: vi.fn(),
+    };
+  }),
 }));
 
 // Mock the API clients
@@ -61,11 +65,11 @@ describe('getNFTs', () => {
       expect(result.chain).toBe('ethereum');
     });
 
-    it('should default limit to 50', () => {
+    it('should default limit to 20', () => {
       const result = getNFTsSchema.parse({
         address: '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045',
       });
-      expect(result.limit).toBe(50);
+      expect(result.limit).toBe(20);
     });
 
     it('should reject limit over 100', () => {

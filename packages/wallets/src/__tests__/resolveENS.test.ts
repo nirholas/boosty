@@ -7,13 +7,17 @@ import { resolveENSDefinition } from '../tools/resolveENS';
 
 // Mock the lib modules
 vi.mock('../lib', () => ({
-  HttpClient: vi.fn().mockImplementation(() => ({
-    post: vi.fn().mockResolvedValue({ data: { result: null } }),
-  })),
-  Cache: vi.fn().mockImplementation(() => ({
-    get: vi.fn().mockReturnValue(null),
-    set: vi.fn(),
-  })),
+  HttpClient: vi.fn(function () {
+    return {
+      post: vi.fn().mockResolvedValue({ data: { result: null } }),
+    };
+  }),
+  Cache: vi.fn(function () {
+    return {
+      get: vi.fn().mockReturnValue(null),
+      set: vi.fn(),
+    };
+  }),
 }));
 
 describe('resolveENS', () => {

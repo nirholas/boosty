@@ -3,7 +3,7 @@
  * Production-ready implementation
  */
 
-import { HttpClient, Cache, RateLimiter, type Chain } from '../lib';
+import { HttpClient, Cache, RateLimiter } from '../lib';
 
 interface DefiLlamaPosition {
   protocol: string;

@@ -170,32 +170,7 @@ export async function getApprovals(
     throw new Error(`API key not configured. Set ${explorerConfig.keyEnv} or ETHERSCAN_API_KEY environment variable.`);
   }
 
-  // Fetch approval events from explorer API
-  const response = await httpClient.get<{
-    status: string;
-    message: string;
-    result: Array<{
-      address: string;
-      topics: string[];
-      data: string;
-      transactionHash: string;
-      timeStamp: string;
-      blockNumber: string;
-    }>;
-  }>(explorerConfig.url, {
-    params: {
-      module: 'logs',
-      action: 'getLogs',
-      address: normalizedAddress, // This gets approvals TO the address (not ideal)
-      topic0: APPROVAL_TOPIC,
-      topic1: '0x000000000000000000000000' + normalizedAddress.slice(2), // owner
-      fromBlock: '0',
-      toBlock: 'latest',
-      apikey: apiKey,
-    },
-  });
-
-  // Also need to get approval events where the address is the owner
+  // Fetch every Approval event whose owner topic is this address
   const ownerApprovals = await httpClient.get<{
     status: string;
     message: string;

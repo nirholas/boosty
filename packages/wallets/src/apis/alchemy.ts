@@ -32,17 +32,6 @@ interface AlchemyNFT {
   collection?: { name: string };
 }
 
-interface AlchemyAssetTransfer {
-  hash: string;
-  from: string;
-  to: string | null;
-  value: number | null;
-  asset: string;
-  category: string;
-  blockNum: string;
-  metadata: { blockTimestamp: string };
-}
-
 const CHAIN_NETWORKS: Record<Chain, string> = {
   ethereum: 'eth-mainnet',
   arbitrum: 'arb-mainnet',

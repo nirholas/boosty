@@ -22,51 +22,19 @@ export function isValidAddress(address: string, _chain?: ChainId): boolean {
 }
 
 /**
- * Convert address to checksummed format (EIP-55)
+ * Normalize an address to its canonical lowercase form.
+ *
+ * Lowercase is what the explorer and indexer APIs expect and what cache keys
+ * and comparisons need. A real EIP-55 checksum requires keccak256 of the
+ * address; this module has no hash dependency, and mixed-case output with a
+ * wrong checksum is rejected by wallets, so no casing is attempted.
  */
 export function normalizeAddress(address: string): string {
   if (!isValidAddress(address)) {
     throw new Error(`Invalid address: ${address}`);
   }
-  
-  // Convert to lowercase for processing
-  const addr = address.toLowerCase().replace('0x', '');
-  
-  // Create checksum using keccak256-like hash
-  // For production, use proper keccak256. This is a simplified version.
-  const hash = simpleHash(addr);
-  
-  let checksummed = '0x';
-  for (let i = 0; i < addr.length; i++) {
-    if (parseInt(hash[i], 16) >= 8) {
-      checksummed += addr[i].toUpperCase();
-    } else {
-      checksummed += addr[i];
-    }
-  }
-  
-  return checksummed;
-}
 
-/**
- * Simple hash function for checksum calculation
- * In production, use proper keccak256
- */
-function simpleHash(input: string): string {
-  let hash = 0;
-  for (let i = 0; i < input.length; i++) {
-    const char = input.charCodeAt(i);
-    hash = ((hash << 5) - hash) + char;
-    hash = hash & hash; // Convert to 32bit integer
-  }
-  
-  // Generate a 40-character hex string
-  let result = '';
-  let h = Math.abs(hash);
-  for (let i = 0; i < 40; i++) {
-    result += ((h + i * 7) % 16).toString(16);
-  }
-  return result;
+  return address.toLowerCase();
 }
 
 /**
