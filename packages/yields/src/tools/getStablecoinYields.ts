@@ -136,7 +136,7 @@ export async function getStablecoinYields(input: GetStablecoinYieldsInput = {}):
   const params = validateInput(input);
 
   // Get stablecoin pools from DeFiLlama
-  let pools = await defiLlamaClient.getStablecoinPools();
+  const pools = await defiLlamaClient.getStablecoinPools();
 
   // Apply filters
   const filtered: Array<{ pool: YieldPool; stablecoin: string; risk: number }> = [];

@@ -90,7 +90,7 @@ export class AntiDetectionEngine {
   /**
    * Check if a wallet should be used based on anti-detection rules
    */
-  shouldUseWallet(walletId: string, availableWallets: string[]): boolean {
+  shouldUseWallet(walletId: string, _availableWallets: string[]): boolean {
     if (!this.config.enableActivityVariance) return true;
 
     const lastUsed = this.walletLastUsed.get(walletId);

@@ -12,7 +12,7 @@
     "dev": "tsc --watch",
     "start": "node dist/cli.js",
     "test": "jest",
-    "lint": "eslint src/"
+    "lint": "eslint src --ext .ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.0"

@@ -159,7 +159,7 @@ export async function processSwapTask(
 /**
  * Simulate a swap for testing
  */
-async function simulateSwap(payload: SwapPayload): Promise<void> {
+async function simulateSwap(_payload: SwapPayload): Promise<void> {
   // Simulate network delay
   const delay = 500 + Math.random() * 1500;
   await new Promise((resolve) => setTimeout(resolve, delay));

@@ -92,8 +92,8 @@ export function estimatePasswordStrength(password: string): {
   const hasLowercase = /[a-z]/.test(password);
   const hasUppercase = /[A-Z]/.test(password);
   const hasDigits = /[0-9]/.test(password);
-  const hasSpecial = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(password);
-  const hasUnicode = /[^\x00-\x7F]/.test(password);
+  const hasSpecial = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?~`]/.test(password);
+  const hasUnicode = /[\u0080-\uFFFF]/.test(password);
   
   if (hasLowercase) poolSize += 26;
   if (hasUppercase) poolSize += 26;
@@ -167,7 +167,7 @@ export function validatePassword(password: string, requireStrong: boolean = true
   const hasUppercase = /[A-Z]/.test(password);
   const hasLowercase = /[a-z]/.test(password);
   const hasNumber = /[0-9]/.test(password);
-  const hasSpecial = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+  const hasSpecial = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(password);
 
   if (!hasUppercase || !hasLowercase || !hasNumber || !hasSpecial) {
     throw new WalletManagerError(

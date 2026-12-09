@@ -25,7 +25,7 @@ export function uniformRandomInt(min: number, max: number): number {
  */
 export function gaussianRandom(mean: number, stdDev: number): number {
   let u1 = Math.random();
-  let u2 = Math.random();
+  const u2 = Math.random();
   
   // Avoid log(0)
   while (u1 === 0) u1 = Math.random();
@@ -151,7 +151,7 @@ export function gammaRandom(shape: number, scale: number): number {
   const d = shape - 1 / 3;
   const c = 1 / Math.sqrt(9 * d);
   
-  while (true) {
+  for (;;) {
     let x: number;
     let v: number;
     

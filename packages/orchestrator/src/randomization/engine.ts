@@ -5,7 +5,6 @@
 
 import {
   uniformRandom,
-  uniformRandomInt,
   gaussianRandom,
   truncatedGaussian,
   poissonInterval,

@@ -16,7 +16,7 @@
     "dev": "tsup --watch",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint src/",
+    "lint": "eslint src --ext .ts",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit",
     "db:migrate": "ts-node src/database/migrations/run.ts"

@@ -10,10 +10,8 @@ import {
   generateRandomKey,
   secureCompare,
   clearSensitiveData,
-  MIN_PASSWORD_LENGTH,
   KeyVaultImpl,
 } from '../vault/index.js';
-import { WalletManagerError } from '../types.js';
 
 describe('Password Validation', () => {
   it('accepts valid password', () => {

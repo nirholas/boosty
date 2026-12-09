@@ -5,25 +5,21 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   RandomizationEngine,
-  DEFAULT_RANDOMIZATION_CONFIG,
   AntiDetectionEngine,
-  DEFAULT_ANTI_DETECTION_CONFIG,
   createWalletFingerprint,
   uniformRandom,
   gaussianRandom,
-  poissonInterval,
   shuffleArray,
 } from '../randomization/index.js';
 import {
   BotFactory,
-  TradingBot,
   BotCoordinator,
   getProfile,
   BEHAVIOR_PROFILES,
   selectProfilesForSwarm,
   isWithinActiveHours,
 } from '../bots/index.js';
-import type { BotConfig, Task } from '../types.js';
+import type { BotConfig } from '../types.js';
 
 describe('Randomization Engine', () => {
   let engine: RandomizationEngine;

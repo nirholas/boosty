@@ -2,7 +2,7 @@
  * Tests for risk calculation utilities
  */
 
-import { calculateRiskScore, RiskAssessment } from '../utils/risk';
+import { calculateRiskScore } from '../utils/risk';
 import { YieldPool } from '../types';
 
 describe('Risk Utilities', () => {

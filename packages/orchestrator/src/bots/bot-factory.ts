@@ -7,7 +7,7 @@ import { v4 as uuidv4 } from 'uuid';
 import type { Bot, BotConfig, BehaviorProfile, Task } from '../types.js';
 import { TradingBot, type BotDependencies } from './bot.js';
 import { RandomizationEngine } from '../randomization/engine.js';
-import { selectProfilesForSwarm, createCustomProfile, getProfile } from './behavior-profiles.js';
+import { selectProfilesForSwarm } from './behavior-profiles.js';
 
 /**
  * Bot factory configuration

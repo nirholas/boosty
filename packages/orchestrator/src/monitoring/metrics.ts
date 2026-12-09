@@ -4,7 +4,6 @@
  */
 
 import { Registry, Counter, Gauge, Histogram, Summary } from 'prom-client';
-import { v4 as uuidv4 } from 'uuid';
 import type {
   MetricsCollectorInterface,
   TradeRecord,

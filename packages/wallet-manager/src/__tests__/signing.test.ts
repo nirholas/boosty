@@ -2,7 +2,7 @@
  * Signing Queue Tests
  */
 
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { SigningQueue, createSigningQueue } from '../signing/index.js';
 
 describe('SigningQueue', () => {
@@ -148,7 +148,7 @@ describe('SigningQueue', () => {
       const e1 = queue.add({ walletId: 'w1', transaction: {} as any, priority: 1 });
       const e2 = queue.add({ walletId: 'w2', transaction: {} as any, priority: 2 });
       const e3 = queue.add({ walletId: 'w3', transaction: {} as any, priority: 3 });
-      const e4 = queue.add({ walletId: 'w4', transaction: {} as any, priority: 4 });
+      queue.add({ walletId: 'w4', transaction: {} as any, priority: 4 });
       
       queue.updateStatus(e1.id, 'signing');
       queue.updateStatus(e2.id, 'completed');
