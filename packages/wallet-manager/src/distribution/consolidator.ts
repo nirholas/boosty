@@ -49,6 +49,10 @@ export interface ConsolidationWalletResult {
 /**
  * Consolidate SOL from multiple wallets sequentially
  * Each wallet signs its own transaction
+ *
+ * @param reserveLamports - Lamports to leave in each source wallet. Never lower
+ *   than the rent-exempt minimum, because a system account holding less than
+ *   that (but not zero) is rejected by the cluster.
  */
 export async function consolidateSolSequential(
   connection: Connection,
@@ -56,7 +60,8 @@ export async function consolidateSolSequential(
   destinationAddress: string,
   signTransaction: (walletId: string, tx: VersionedTransaction, password: string) => Promise<VersionedTransaction>,
   getAddress: (walletId: string) => Promise<string>,
-  password: string
+  password: string,
+  reserveLamports: bigint = MIN_SOL_BALANCE
 ): Promise<ConsolidationResult> {
   const results: ConsolidationWalletResult[] = [];
   const signatures: string[] = [];
@@ -64,6 +69,7 @@ export async function consolidateSolSequential(
   let failedCount = 0;
   let totalConsolidated = BigInt(0);
   let totalFees = BigInt(0);
+  const reserve = reserveLamports > MIN_SOL_BALANCE ? reserveLamports : MIN_SOL_BALANCE;
 
   const destPubkey = new PublicKey(destinationAddress);
 
@@ -78,7 +84,7 @@ export async function consolidateSolSequential(
 
       // Calculate amount to send (leave minimum for rent + fee)
       const estimatedFee = BigInt(5000);
-      const amountToSend = balanceBigInt - MIN_SOL_BALANCE - estimatedFee;
+      const amountToSend = balanceBigInt - reserve - estimatedFee;
 
       if (amountToSend <= BigInt(0)) {
         results.push({

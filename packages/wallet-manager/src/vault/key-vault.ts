@@ -85,9 +85,8 @@ export class KeyVaultImpl implements IKeyVault {
 
       keyStore.keys.set(walletId, storedKey);
 
-      // Clear the original key from memory
-      clearSensitiveData(privateKey);
-
+      // The caller owns `privateKey`: it is encrypted into a copy above, and
+      // zeroing it here would silently corrupt a key the caller still holds.
       this.log('key_store', walletId, true);
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
@@ -109,7 +108,7 @@ export class KeyVaultImpl implements IKeyVault {
       if (!storedKey) {
         throw new WalletManagerError(
           'KEY_NOT_FOUND' as WalletErrorCode,
-          'No key found for the specified wallet ID'
+          'Key not found for the specified wallet ID'
         );
       }
 
