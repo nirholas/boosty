@@ -8,6 +8,7 @@ import { logger } from '../../utils/logger.js';
 import {
   Orchestrator,
   type BotConfig,
+  type BotState,
   type BotStatus,
 } from '@boosty/mcp-orchestrator';
 
@@ -36,6 +37,7 @@ async function getOrchestrator(): Promise<Orchestrator> {
       },
       bots: {
         maxConcurrent: parseInt(process.env.MAX_BOTS || '10000', 10),
+        defaultConfig: {},
       },
     });
     
@@ -61,15 +63,15 @@ async function getOrchestrator(): Promise<Orchestrator> {
 }
 
 /**
- * Convert orchestrator bot status to API bot format
+ * Convert an orchestrator bot status to the API bot format
  */
-function toApiBotFormat(
-  botId: string,
-  config: BotConfig,
-  status: BotStatus
-): Bot {
+function toApiBotFormat(status: BotStatus, campaignId?: string): Bot {
+  const config = status.currentConfig;
+  const { stats } = status;
+  const successfulTrades = Math.round(stats.totalTrades * stats.successRate);
+
   return {
-    id: botId,
+    id: status.botId,
     config: {
       walletId: config.walletId,
       targetToken: config.targetToken,
@@ -84,15 +86,36 @@ function toApiBotFormat(
     },
     status: status.state,
     stats: {
-      totalTrades: status.tradesCompleted,
-      totalVolume: status.volumeGenerated.toString(),
-      successfulTrades: status.tradesCompleted,
-      failedTrades: status.errors.length,
-      totalFees: '0',
+      totalTrades: stats.totalTrades,
+      totalVolume: stats.totalVolume.toString(),
+      successfulTrades,
+      failedTrades: stats.totalTrades - successfulTrades,
+      totalFees: stats.totalFeesSpent.toString(),
+      // The orchestrator does not track per-bot profit and loss
       profitLoss: '0',
     },
-    createdAt: status.lastActive?.toISOString() || new Date().toISOString(),
+    createdAt: status.createdAt.toISOString(),
+    ...(status.lastTradeAt ? { lastTradeAt: status.lastTradeAt.toISOString() } : {}),
+    ...(campaignId ? { campaignId } : {}),
   };
+}
+
+/**
+ * Look up a bot's status without throwing when the bot does not exist
+ */
+async function findBotStatus(orch: Orchestrator, botId: string): Promise<BotStatus | undefined> {
+  const statuses = await orch.getAllBotStatuses();
+  return statuses.get(botId);
+}
+
+/**
+ * Find the campaign a bot belongs to, if any
+ */
+function findCampaignId(orch: Orchestrator, botId: string): string | undefined {
+  return orch
+    .getCampaignManager()
+    .getAllCampaigns()
+    .find((campaign) => campaign.botIds.includes(botId))?.id;
 }
 
 export async function createBot(args: {
@@ -127,15 +150,11 @@ export async function createBot(args: {
     const botId = await orch.createBot(config);
     const status = await orch.getBotStatus(botId);
     
-    if (!status) {
-      throw new Error('Bot created but status unavailable');
-    }
-    
     logger.info({ botId }, 'Bot created successfully');
     
     return {
       success: true,
-      data: toApiBotFormat(botId, config, status),
+      data: toApiBotFormat(status),
     };
   } catch (error) {
     logger.error({ error, args }, 'Failed to create bot');
@@ -158,7 +177,7 @@ export async function configureBot(args: {
   try {
     const orch = await getOrchestrator();
     
-    const currentStatus = await orch.getBotStatus(args.botId);
+    const currentStatus = await findBotStatus(orch, args.botId);
     if (!currentStatus) {
       return {
         success: false,
@@ -190,32 +209,15 @@ export async function configureBot(args: {
       updates.enabled = args.config.enabled as boolean;
     }
     
-    await orch.updateBot(args.botId, updates);
+    orch.updateBotConfig(args.botId, updates);
     
     const newStatus = await orch.getBotStatus(args.botId);
-    if (!newStatus) {
-      throw new Error('Bot updated but status unavailable');
-    }
-    
-    const botConfig: BotConfig = {
-      walletId: args.botId.split('-')[0] || 'unknown',
-      targetToken: 'configured',
-      mode: 'volume',
-      minTradeSize: updates.minTradeSize || 10000000n,
-      maxTradeSize: updates.maxTradeSize || 100000000n,
-      minInterval: updates.minInterval || 30000,
-      maxInterval: updates.maxInterval || 300000,
-      buyProbability: updates.buyProbability || 0.5,
-      maxDailyTrades: 100,
-      maxDailyVolume: 10000000000n,
-      enabled: updates.enabled ?? true,
-    };
     
     logger.info({ botId: args.botId }, 'Bot configured successfully');
     
     return {
       success: true,
-      data: toApiBotFormat(args.botId, botConfig, newStatus),
+      data: toApiBotFormat(newStatus, findCampaignId(orch, args.botId)),
     };
   } catch (error) {
     logger.error({ error, args }, 'Failed to configure bot');
@@ -237,7 +239,7 @@ export async function startBot(args: {
   try {
     const orch = await getOrchestrator();
     
-    const status = await orch.getBotStatus(args.botId);
+    const status = await findBotStatus(orch, args.botId);
     if (!status) {
       return {
         success: false,
@@ -279,7 +281,7 @@ export async function stopBot(args: {
   try {
     const orch = await getOrchestrator();
     
-    const status = await orch.getBotStatus(args.botId);
+    const status = await findBotStatus(orch, args.botId);
     if (!status) {
       return {
         success: false,
@@ -321,7 +323,7 @@ export async function getBotStatus(args: {
   try {
     const orch = await getOrchestrator();
     
-    const status = await orch.getBotStatus(args.botId);
+    const status = await findBotStatus(orch, args.botId);
     if (!status) {
       return {
         success: false,
@@ -332,23 +334,9 @@ export async function getBotStatus(args: {
       };
     }
     
-    const config: BotConfig = {
-      walletId: status.walletId || args.botId.split('-')[0] || 'unknown',
-      targetToken: status.campaignId || 'unknown',
-      mode: 'volume',
-      minTradeSize: 10000000n,
-      maxTradeSize: 100000000n,
-      minInterval: 30000,
-      maxInterval: 300000,
-      buyProbability: 0.5,
-      maxDailyTrades: 100,
-      maxDailyVolume: 10000000000n,
-      enabled: status.state === 'running',
-    };
-    
     return {
       success: true,
-      data: toApiBotFormat(args.botId, config, status),
+      data: toApiBotFormat(status, findCampaignId(orch, args.botId)),
     };
   } catch (error) {
     logger.error({ error, args }, 'Failed to get bot status');
@@ -371,35 +359,22 @@ export async function listActiveBots(args: {
   try {
     const orch = await getOrchestrator();
     
-    const activeBotIds = await orch.listBots({
-      status: args.status as 'idle' | 'running' | 'paused' | 'stopped' | 'error' | undefined,
-    });
+    const campaignBotIds = args.campaignId
+      ? new Set(orch.getCampaignManager().getCampaign(args.campaignId)?.botIds ?? [])
+      : undefined;
+    const stateFilter = args.status as BotState | undefined;
     
     const bots: Bot[] = [];
     
-    for (const botId of activeBotIds) {
-      const status = await orch.getBotStatus(botId);
-      if (status) {
-        if (args.campaignId && status.campaignId !== args.campaignId) {
-          continue;
-        }
-        
-        const config: BotConfig = {
-          walletId: status.walletId || botId.split('-')[0] || 'unknown',
-          targetToken: status.campaignId || 'unknown',
-          mode: 'volume',
-          minTradeSize: 10000000n,
-          maxTradeSize: 100000000n,
-          minInterval: 30000,
-          maxInterval: 300000,
-          buyProbability: 0.5,
-          maxDailyTrades: 100,
-          maxDailyVolume: 10000000000n,
-          enabled: status.state === 'running',
-        };
-        
-        bots.push(toApiBotFormat(botId, config, status));
+    for (const [botId, status] of await orch.getAllBotStatuses()) {
+      if (stateFilter && status.state !== stateFilter) {
+        continue;
       }
+      if (campaignBotIds && !campaignBotIds.has(botId)) {
+        continue;
+      }
+      
+      bots.push(toApiBotFormat(status, args.campaignId));
     }
     
     logger.info({ count: bots.length }, 'Listed active bots');

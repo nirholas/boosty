@@ -73,7 +73,8 @@ Add to your Claude Desktop config:
 | `DATABASE_PASSWORD` | Database password | - |
 | `REDIS_HOST` | Redis host | `localhost` |
 | `REDIS_PORT` | Redis port | `6379` |
-| `MASTER_PASSWORD` | Encryption master password | - |
+| `MASTER_PASSWORD` | Encryption master password (min 12 chars, strong) | - |
+| `MASTER_MNEMONIC` | BIP39 mnemonic the wallet tools derive all wallets from; required for wallet tools | - |
 | `LOG_LEVEL` | Log level | `info` |
 | `REQUIRE_AUTH` | Require API key auth | `true` |
 | `API_KEYS` | Comma-separated API keys | - |
