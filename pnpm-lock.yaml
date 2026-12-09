@@ -520,6 +520,9 @@ importers:
       pino:
         specifier: ^8.21.0
         version: 8.21.0
+      pino-pretty:
+        specifier: ^10.3.1
+        version: 10.3.1
       uuid:
         specifier: ^11.1.1
         version: 11.1.1

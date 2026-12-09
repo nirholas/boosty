@@ -13,6 +13,17 @@ import { logger } from '../utils/logger.js';
 
 const METEORA_DLMM_PROGRAM = new PublicKey(CONSTANTS.METEORA_DLMM_PROGRAM);
 
+/** Byte offsets into a Meteora DLMM LbPair account (after the 8 byte Anchor discriminator). */
+const LB_PAIR_OFFSETS = {
+  activeId: 76,
+  binStep: 80,
+  tokenXMint: 88,
+  tokenYMint: 120,
+  reserveX: 152,
+  reserveY: 184,
+} as const;
+const LB_PAIR_MIN_LENGTH = LB_PAIR_OFFSETS.reserveY + 32;
+
 /**
  * Derive Meteora DLMM pool address
  */
@@ -58,12 +69,30 @@ export async function getDlmmPoolInfo(
       return null;
     }
     
-    // Parse DLMM pool data
-    // This is simplified - actual parsing requires Meteora IDL
-    const _data = accountInfo.data;
-    
-    // Placeholder parsing - actual implementation requires Meteora IDL
-    return null;
+    if (!accountInfo.owner.equals(METEORA_DLMM_PROGRAM)) {
+      return null;
+    }
+
+    const data = accountInfo.data;
+    if (data.length < LB_PAIR_MIN_LENGTH) {
+      return null;
+    }
+
+    const reserveXKey = new PublicKey(data.subarray(LB_PAIR_OFFSETS.reserveX, LB_PAIR_OFFSETS.reserveX + 32));
+    const reserveYKey = new PublicKey(data.subarray(LB_PAIR_OFFSETS.reserveY, LB_PAIR_OFFSETS.reserveY + 32));
+    const [reserveX, reserveY] = await Promise.all([
+      connection.getTokenAccountBalance(reserveXKey),
+      connection.getTokenAccountBalance(reserveYKey),
+    ]);
+
+    return {
+      tokenX: new PublicKey(data.subarray(LB_PAIR_OFFSETS.tokenXMint, LB_PAIR_OFFSETS.tokenXMint + 32)).toBase58(),
+      tokenY: new PublicKey(data.subarray(LB_PAIR_OFFSETS.tokenYMint, LB_PAIR_OFFSETS.tokenYMint + 32)).toBase58(),
+      binStep: data.readUInt16LE(LB_PAIR_OFFSETS.binStep),
+      activeId: data.readInt32LE(LB_PAIR_OFFSETS.activeId),
+      reserveX: reserveX.value.amount,
+      reserveY: reserveY.value.amount,
+    };
   } catch (error) {
     logger.error('Failed to get DLMM pool info', { poolId, error });
     return null;
