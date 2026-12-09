@@ -82,7 +82,15 @@ export class TransactionSimulator {
     transaction: Transaction,
     signers?: string[]
   ): Promise<SimulationResult> {
-    const response = await this.connection.simulateTransaction(transaction, {
+    // The legacy overload of simulateTransaction takes signers, not a config object,
+    // so compile the message and simulate it through the versioned overload.
+    if (!transaction.recentBlockhash) {
+      const { blockhash } = await this.connection.getLatestBlockhash(this.config.commitment);
+      transaction.recentBlockhash = blockhash;
+    }
+    const versioned = new VersionedTransaction(transaction.compileMessage());
+
+    const response = await this.connection.simulateTransaction(versioned, {
       commitment: this.config.commitment,
       sigVerify: signers ? signers.length > 0 : false,
       replaceRecentBlockhash: this.config.replaceRecentBlockhash,
@@ -189,8 +197,10 @@ export class TransactionSimulator {
           const [index, errorDetail] = instructionError;
           if (typeof errorDetail === 'object' && errorDetail !== null) {
             const errorKey = Object.keys(errorDetail)[0];
-            const errorValue = errorDetail[errorKey];
-            return `Instruction ${index}: ${errorKey}${errorValue ? ` (${errorValue})` : ''}`;
+            if (errorKey !== undefined) {
+              const errorValue = errorDetail[errorKey];
+              return `Instruction ${index}: ${errorKey}${errorValue ? ` (${errorValue})` : ''}`;
+            }
           }
           return `Instruction ${index}: ${JSON.stringify(errorDetail)}`;
         }

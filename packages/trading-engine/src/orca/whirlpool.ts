@@ -250,6 +250,7 @@ export class OrcaWhirlpool {
     isExactIn: boolean,
     slippageBps: number = 100
   ): Promise<{
+    amountIn: bigint;
     amountOut: bigint;
     minAmountOut: bigint;
     priceImpact: number;
@@ -270,25 +271,42 @@ export class OrcaWhirlpool {
     const reserveIn = isAToB ? reserveA : reserveB;
     const reserveOut = isAToB ? reserveB : reserveA;
 
-    // Apply fee (fee rate is in hundredths of a basis point)
+    // Fee rate is in hundredths of a basis point
     const feeMultiplier = 1_000_000n - BigInt(whirlpool.feeRate);
-    const amountInWithFee = amount * feeMultiplier / 1_000_000n;
-    const fee = amount - amountInWithFee;
 
     // Simplified constant product calculation
     // Real CLMM requires tick-by-tick simulation
-    const amountOut = (reserveOut * amountInWithFee) / (reserveIn + amountInWithFee);
-    
+    let amountIn: bigint;
+    let amountOut: bigint;
+    let fee: bigint;
+
+    if (isExactIn) {
+      amountIn = amount;
+      const amountInWithFee = amountIn * feeMultiplier / 1_000_000n;
+      fee = amountIn - amountInWithFee;
+      amountOut = (reserveOut * amountInWithFee) / (reserveIn + amountInWithFee);
+    } else {
+      // `amount` is the exact output wanted: solve the constant product for the input
+      if (amount >= reserveOut) {
+        throw new Error('Requested output exceeds the pool reserves');
+      }
+      amountOut = amount;
+      const amountInWithFee = (reserveIn * amountOut) / (reserveOut - amountOut) + 1n;
+      amountIn = (amountInWithFee * 1_000_000n + feeMultiplier - 1n) / feeMultiplier;
+      fee = amountIn - amountInWithFee;
+    }
+
     // Apply slippage
     const slippageMultiplier = 10000n - BigInt(slippageBps);
     const minAmountOut = amountOut * slippageMultiplier / 10000n;
 
     // Calculate price impact
     const spotPrice = Number(reserveOut) / Number(reserveIn);
-    const executionPrice = Number(amountOut) / Number(amount);
+    const executionPrice = Number(amountOut) / Number(amountIn);
     const priceImpact = Math.abs((spotPrice - executionPrice) / spotPrice) * 100;
 
     return {
+      amountIn,
       amountOut,
       minAmountOut,
       priceImpact,

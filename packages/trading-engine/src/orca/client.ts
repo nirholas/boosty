@@ -83,6 +83,7 @@ export class OrcaClient implements IOrcaClient {
     isExactIn: boolean = true,
     slippageBps: number = 100
   ): Promise<{
+    amountIn: bigint;
     amountOut: bigint;
     minAmountOut: bigint;
     priceImpact: number;
