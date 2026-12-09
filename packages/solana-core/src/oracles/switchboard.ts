@@ -19,18 +19,6 @@ const SWITCHBOARD_FEEDS: Record<string, string> = {
   'ORCA/USD': '4CBshVeNBEXz24GDwEykvhvPcYa7R5R8BF2Npi2DwPZn',
 };
 
-// Switchboard Aggregator account layout (simplified)
-interface AggregatorState {
-  latestConfirmedRound: {
-    result: number;
-    stdDeviation: number;
-    roundOpenTimestamp: bigint;
-    numSuccess: number;
-  };
-  minOracleResults: number;
-  oracleRequestBatchSize: number;
-}
-
 export class SwitchboardOracle {
   private connection: Connection;
   private subscriptions: Map<string, NodeJS.Timeout> = new Map();
@@ -48,7 +36,7 @@ export class SwitchboardOracle {
     const feeds: PriceFeed[] = [];
     
     for (const [symbol, address] of Object.entries(SWITCHBOARD_FEEDS)) {
-      const [base, quote] = symbol.split('/');
+      const [base = '', quote = ''] = symbol.split('/');
       feeds.push({
         feedAddress: new PublicKey(address),
         symbol,
@@ -68,25 +56,6 @@ export class SwitchboardOracle {
     const address = SWITCHBOARD_FEEDS[symbol.toUpperCase()];
     if (!address) return null;
     return new PublicKey(address);
-  }
-
-  /**
-   * Parse aggregator account data
-   */
-  private parseAggregatorAccount(data: Buffer): AggregatorState | null {
-    try {
-      // Switchboard aggregator layout (simplified parsing)
-      // Full parsing would require the Switchboard SDK
-      
-      // Skip to latest confirmed round result (offset varies by version)
-      // This is a simplified approach - production should use @switchboard-xyz/on-demand
-      
-      // For production, we'll use the HTTP API instead
-      return null;
-    } catch (error) {
-      logger.debug('Failed to parse aggregator', { error: (error as Error).message });
-      return null;
-    }
   }
 
   /**
@@ -203,10 +172,11 @@ export class SwitchboardOracle {
       const mint = symbolToMint[symbol];
       if (!mint) return null;
 
-      const response = await fetch(`https://price.jup.ag/v6/price?ids=${mint}`);
-      const data = await response.json() as { data: Record<string, { price: number }> };
-      
-      return data.data[mint]?.price || null;
+      const response = await fetch(`https://lite-api.jup.ag/price/v3?ids=${mint}`);
+      if (!response.ok) return null;
+      const data = await response.json() as Record<string, { usdPrice?: number } | null>;
+
+      return data[mint]?.usdPrice || null;
     } catch {
       return null;
     }

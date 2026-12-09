@@ -16,7 +16,7 @@ import { logger } from '../utils/logger.js';
 import { sleep } from '../utils/helpers.js';
 
 // Jito Block Engine endpoints
-const JITO_BLOCK_ENGINES = [
+const JITO_BLOCK_ENGINES: readonly [string, ...string[]] = [
   'https://mainnet.block-engine.jito.wtf',
   'https://amsterdam.mainnet.block-engine.jito.wtf',
   'https://frankfurt.mainnet.block-engine.jito.wtf',
@@ -130,6 +130,9 @@ export class JitoBundleSender {
    */
   private getNextTipAccount(): PublicKey {
     const account = JITO_TIP_ACCOUNTS[this.tipAccountIndex];
+    if (!account) {
+      throw new Error('No Jito tip accounts configured');
+    }
     this.tipAccountIndex = (this.tipAccountIndex + 1) % JITO_TIP_ACCOUNTS.length;
     return new PublicKey(account);
   }
@@ -363,7 +366,7 @@ export class JitoBundleSender {
           if (bundleStatus.confirmation_status === 'confirmed' ||
               bundleStatus.confirmation_status === 'finalized') {
             
-            return bundleStatus.transactions.map((sig, index) => ({
+            return bundleStatus.transactions.map((sig) => ({
               signature: sig,
               slot: bundleStatus.slot,
               confirmationStatus: bundleStatus.confirmation_status as import('@solana/web3.js').TransactionConfirmationStatus,
@@ -380,7 +383,7 @@ export class JitoBundleSender {
     }
 
     // Timeout - return empty results
-    return Array(transactionCount).fill(null).map((_, i) => ({
+    return Array(transactionCount).fill(null).map(() => ({
       signature: '',
       slot: 0,
       confirmationStatus: 'processed' as import('@solana/web3.js').TransactionConfirmationStatus,

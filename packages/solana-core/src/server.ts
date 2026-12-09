@@ -12,7 +12,7 @@ import {
   McpError,
   ErrorCode,
 } from '@modelcontextprotocol/sdk/types.js';
-import { PublicKey, Keypair, LAMPORTS_PER_SOL } from '@solana/web3.js';
+import { PublicKey } from '@solana/web3.js';
 import {
   ConnectionManager,
   createConnectionManager,
@@ -22,7 +22,6 @@ import {
   createPoolMonitor,
   getTokenAccount,
   getTokenMint,
-  getTokenAccountsByOwner,
   getTokenMetadataWithFallback,
   getAllATAs,
   lamportsToSol,

@@ -45,7 +45,7 @@ export async function estimateComputeUnits(
       payerKey: payer,
       recentBlockhash: blockhash,
       instructions: testInstructions,
-    }).compileToV0Message();
+    }).compileToV0Message(lookupTables);
 
     const transaction = new VersionedTransaction(message);
     

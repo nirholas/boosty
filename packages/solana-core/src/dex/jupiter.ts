@@ -6,8 +6,8 @@
 import { PublicKey, VersionedTransaction } from '@solana/web3.js';
 import { logger } from '../utils/logger.js';
 
-const JUPITER_API_URL = 'https://quote-api.jup.ag/v6';
-const JUPITER_PRICE_API_URL = 'https://price.jup.ag/v6';
+const JUPITER_API_URL = 'https://lite-api.jup.ag/swap/v1';
+const JUPITER_PRICE_API_URL = 'https://lite-api.jup.ag/price/v3';
 const JUPITER_TOKEN_LIST_URL = 'https://token.jup.ag/all';
 const JUPITER_LIMIT_ORDER_URL = 'https://jup.ag/api/limit/v1';
 
@@ -82,12 +82,13 @@ export interface LimitOrder {
 export interface SwapQuote {
   inputMint: string;
   outputMint: string;
-  inputAmount: string;
-  outputAmount: string;
+  inAmount: string;
+  outAmount: string;
   otherAmountThreshold: string;
   swapMode: 'ExactIn' | 'ExactOut';
   slippageBps: number;
-  priceImpactPct: number;
+  /** Jupiter returns the price impact as a decimal string, for example "0.0000132". */
+  priceImpactPct: string;
   routePlan: RoutePlan[];
   contextSlot: number;
   timeTaken: number;
@@ -132,6 +133,7 @@ export class JupiterClient {
   private readonly apiUrl: string;
   private readonly priceApiUrl: string;
   private priceCache: Map<string, { price: TokenPrice; timestamp: number }> = new Map();
+  private readonly decimalsCache: Map<string, number> = new Map();
   private readonly cacheTtlMs: number = 10000; // 10 seconds
 
   constructor(apiUrl?: string, priceApiUrl?: string) {
@@ -181,7 +183,7 @@ export class JupiterClient {
       inputMint: params.inputMint.slice(0, 8),
       outputMint: params.outputMint.slice(0, 8),
       inputAmount: params.amount,
-      outputAmount: quote.outputAmount,
+      outputAmount: quote.outAmount,
       priceImpact: quote.priceImpactPct,
     });
 
@@ -240,22 +242,14 @@ export class JupiterClient {
     }
 
     try {
-      const response = await fetch(
-        `${this.priceApiUrl}/price?ids=${mintAddress}&vsToken=${vsToken}`
-      );
-
-      if (!response.ok) {
-        return null;
-      }
-
-      const data = await response.json() as { data: Record<string, TokenPrice> };
-      const price = data.data[mintAddress];
+      const usdPrices = await this.fetchUsdPrices([mintAddress, vsToken]);
+      const price = this.buildTokenPrice(mintAddress, vsToken, usdPrices);
 
       if (price) {
         this.priceCache.set(cacheKey, { price, timestamp: Date.now() });
       }
 
-      return price || null;
+      return price;
     } catch (error) {
       logger.debug('Failed to get Jupiter price', { mintAddress, error: (error as Error).message });
       return null;
@@ -286,18 +280,13 @@ export class JupiterClient {
     }
 
     try {
-      const response = await fetch(
-        `${this.priceApiUrl}/price?ids=${toFetch.join(',')}&vsToken=${vsToken}`
-      );
+      const usdPrices = await this.fetchUsdPrices([...toFetch, vsToken]);
 
-      if (response.ok) {
-        const data = await response.json() as { data: Record<string, TokenPrice> };
-        
-        for (const [mint, price] of Object.entries(data.data)) {
-          if (price) {
-            results.set(mint, price);
-            this.priceCache.set(`${mint}-${vsToken}`, { price, timestamp: Date.now() });
-          }
+      for (const mint of toFetch) {
+        const price = this.buildTokenPrice(mint, vsToken, usdPrices);
+        if (price) {
+          results.set(mint, price);
+          this.priceCache.set(`${mint}-${vsToken}`, { price, timestamp: Date.now() });
         }
       }
     } catch (error) {
@@ -305,6 +294,79 @@ export class JupiterClient {
     }
 
     return results;
+  }
+
+  /**
+   * Fetch USD prices for a set of mints from the Jupiter Price API v3.
+   * Mints Jupiter cannot price are absent from the returned map.
+   */
+  private async fetchUsdPrices(mints: string[]): Promise<Map<string, number>> {
+    const unique = [...new Set(mints)];
+    const response = await fetch(`${this.priceApiUrl}?ids=${unique.join(',')}`);
+
+    if (!response.ok) {
+      throw new Error(`Jupiter price API returned HTTP ${response.status}`);
+    }
+
+    const data = await response.json() as Record<string, { usdPrice?: number; decimals?: number } | null>;
+    const prices = new Map<string, number>();
+
+    for (const [mint, entry] of Object.entries(data)) {
+      if (entry && typeof entry.usdPrice === 'number') {
+        prices.set(mint, entry.usdPrice);
+      }
+      if (entry && typeof entry.decimals === 'number') {
+        this.decimalsCache.set(mint, entry.decimals);
+      }
+    }
+
+    return prices;
+  }
+
+  /**
+   * Express a mint's price in units of vsToken using USD prices from the price API.
+   */
+  private buildTokenPrice(
+    mintAddress: string,
+    vsToken: string,
+    usdPrices: Map<string, number>
+  ): TokenPrice | null {
+    const mintUsd = usdPrices.get(mintAddress);
+    const vsUsd = usdPrices.get(vsToken);
+
+    if (mintUsd === undefined || vsUsd === undefined || vsUsd === 0) {
+      return null;
+    }
+
+    return {
+      id: mintAddress,
+      mintSymbol: this.symbolForMint(mintAddress),
+      vsToken,
+      vsTokenSymbol: this.symbolForMint(vsToken),
+      price: mintUsd / vsUsd,
+    };
+  }
+
+  /**
+   * Resolve a mint's decimals from the Jupiter Price API (cached).
+   */
+  private async getMintDecimals(mint: string): Promise<number> {
+    const cached = this.decimalsCache.get(mint);
+    if (cached !== undefined) {
+      return cached;
+    }
+
+    await this.fetchUsdPrices([mint]);
+    const decimals = this.decimalsCache.get(mint);
+    if (decimals === undefined) {
+      throw new Error(`Cannot resolve decimals for mint ${mint}; pass inputDecimals explicitly`);
+    }
+    return decimals;
+  }
+
+  private symbolForMint(mint: string): string {
+    const entry = Object.entries(TOKEN_MINTS).find(([, address]) => address === mint);
+    return entry ? entry[0] : mint;
   }
 
   /**
@@ -340,7 +402,7 @@ export class JupiterClient {
   }> {
     const inputMint = this.resolveTokenMint(params.inputToken);
     const outputMint = this.resolveTokenMint(params.outputToken);
-    const decimals = params.inputDecimals || 9;
+    const decimals = params.inputDecimals ?? await this.getMintDecimals(inputMint);
     
     const amountRaw = BigInt(Math.floor(params.amount * Math.pow(10, decimals)));
     
@@ -351,16 +413,15 @@ export class JupiterClient {
       slippageBps: params.slippageBps,
     });
 
-    // Get output decimals from route
-    const outputDecimals = 9; // Default, ideally fetch from token metadata
+    const outputDecimals = await this.getMintDecimals(outputMint);
 
-    const outputAmount = Number(quote.outputAmount) / Math.pow(10, outputDecimals);
+    const outputAmount = Number(quote.outAmount) / Math.pow(10, outputDecimals);
     const minimumReceived = Number(quote.otherAmountThreshold) / Math.pow(10, outputDecimals);
 
     return {
       inputAmount: params.amount,
       outputAmount,
-      priceImpactPct: quote.priceImpactPct,
+      priceImpactPct: Number(quote.priceImpactPct),
       route: quote.routePlan.map(r => r.swapInfo.label),
       minimumReceived,
     };

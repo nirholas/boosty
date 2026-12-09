@@ -47,15 +47,17 @@ describe('PoolMonitor', () => {
 
   it('should fetch Raydium pool state', async () => {
     const pool = await monitor.getRaydiumPool(KNOWN_POOLS.RAYDIUM_SOL_USDC);
-    
-    if (pool) {
-      expect(pool.dex).toBe('raydium');
-      expect(pool.tokenMintA).toBeDefined();
-      expect(pool.tokenMintB).toBeDefined();
-      expect(pool.reserveA).toBeGreaterThan(0n);
-      expect(pool.reserveB).toBeGreaterThan(0n);
-      expect(pool.fee).toBeGreaterThanOrEqual(0);
-    }
+
+    // The SOL-USDC AMM account exists on mainnet, so decoding must resolve its real vaults and mints
+    expect(pool).not.toBeNull();
+    expect(pool!.dex).toBe('raydium');
+    expect(pool!.tokenMintA.toBase58()).toBe('So11111111111111111111111111111111111111112');
+    expect(pool!.tokenMintB.toBase58()).toBe('EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v');
+    expect(pool!.baseDecimal).toBe(9);
+    expect(pool!.quoteDecimal).toBe(6);
+    expect(pool!.reserveA).toBeGreaterThan(0n);
+    expect(pool!.reserveB).toBeGreaterThan(0n);
+    expect(pool!.fee).toBeGreaterThanOrEqual(0);
   }, 30000);
 
   it('should fetch Orca Whirlpool state', async () => {

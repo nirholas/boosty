@@ -56,12 +56,10 @@ const PYTH_PRICE_FEEDS: Record<string, string> = {
 
 export class PythOracle {
   private pythClient: PythHttpClient;
-  private connection: Connection;
   private subscriptions: Map<string, NodeJS.Timeout> = new Map();
   private priceCache: Map<string, PriceData> = new Map();
 
   constructor(connection: Connection, cluster: 'mainnet-beta' | 'devnet' = 'mainnet-beta') {
-    this.connection = connection;
     const pythProgramKey = getPythProgramKeyForCluster(cluster);
     this.pythClient = new PythHttpClient(connection, pythProgramKey);
     
@@ -75,7 +73,7 @@ export class PythOracle {
     const feeds: PriceFeed[] = [];
     
     for (const [symbol, address] of Object.entries(PYTH_PRICE_FEEDS)) {
-      const [base, quote] = symbol.split('/');
+      const [base = '', quote = ''] = symbol.split('/');
       feeds.push({
         feedAddress: new PublicKey(address),
         symbol,
@@ -183,7 +181,9 @@ export class PythOracle {
       );
 
       for (let i = 0; i < feedAddresses.length; i++) {
-        const { symbol, address } = feedAddresses[i];
+        const feed = feedAddresses[i];
+        if (!feed) continue;
+        const { symbol, address } = feed;
         const price = priceData[i];
 
         if (price && price.price !== undefined) {

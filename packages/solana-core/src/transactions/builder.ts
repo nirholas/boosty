@@ -8,7 +8,6 @@ import {
   PublicKey,
   Keypair,
   TransactionInstruction,
-  TransactionMessage,
   VersionedTransaction,
   AddressLookupTableAccount,
   Transaction,
@@ -33,7 +32,6 @@ export class TransactionBuilder implements ITransactionBuilder {
   private feePayer: PublicKey;
   private lookupTables: AddressLookupTableAccount[] = [];
   private recentBlockhash?: string;
-  private lastValidBlockHeight?: number;
 
   constructor(
     private readonly connection: Connection,
@@ -157,9 +155,8 @@ export class TransactionBuilder implements ITransactionBuilder {
 
     // Get blockhash if not provided
     if (!this.recentBlockhash) {
-      const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash();
+      const { blockhash } = await this.connection.getLatestBlockhash();
       this.recentBlockhash = blockhash;
-      this.lastValidBlockHeight = lastValidBlockHeight;
     }
 
     // Build final instructions with compute budget
@@ -254,7 +251,6 @@ export class TransactionBuilder implements ITransactionBuilder {
   clear(): TransactionBuilder {
     this.instructions = [];
     this.recentBlockhash = undefined;
-    this.lastValidBlockHeight = undefined;
     return this;
   }
 

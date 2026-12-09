@@ -6,7 +6,6 @@
 import {
   Connection,
   PublicKey,
-  Commitment,
   AccountInfo,
   GetProgramAccountsFilter,
   SignatureStatus,
@@ -18,7 +17,6 @@ import {
   RpcHealth,
   SolanaCluster,
 } from '../types.js';
-import { HealthChecker } from './health-checker.js';
 import { WebSocketManager } from './websocket-manager.js';
 import { RpcPool } from './rpc-pool.js';
 import { logger } from '../utils/logger.js';
@@ -124,6 +122,9 @@ export class ConnectionManager implements IConnectionManager {
 
     // Use the highest weighted endpoint for WebSocket
     const wsEndpoint = endpoints.sort((a, b) => b.weight - a.weight)[0];
+    if (!wsEndpoint) {
+      throw new Error('No valid RPC endpoints configured');
+    }
     this.wsManager = new WebSocketManager(wsEndpoint, this.config.commitment as 'processed' | 'confirmed' | 'finalized');
 
     logger.info('Connection manager initialized', {
@@ -256,7 +257,7 @@ export class ConnectionManager implements IConnectionManager {
       // Sort and get percentile
       const sorted = fees.map(f => f.prioritizationFee).sort((a, b) => a - b);
       const index = Math.floor(sorted.length * (percentile / 100));
-      const fee = sorted[Math.min(index, sorted.length - 1)];
+      const fee = sorted[Math.min(index, sorted.length - 1)] ?? 0;
       
       // Add 20% buffer
       return Math.ceil(fee * 1.2) || 1000;

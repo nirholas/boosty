@@ -100,8 +100,8 @@ export class RpcPool {
     if (healthyEndpoints.length === 0) {
       // Fallback to any endpoint
       const firstEndpoint = this.endpoints[0];
-      const pooled = this.connections.get(firstEndpoint.url);
-      if (!pooled) {
+      const pooled = firstEndpoint ? this.connections.get(firstEndpoint.url) : undefined;
+      if (!firstEndpoint || !pooled) {
         throw new Error('No RPC endpoints available');
       }
       logger.warn('No healthy endpoints, using fallback', { endpoint: firstEndpoint.name });
@@ -113,7 +113,7 @@ export class RpcPool {
       const idx = (this.currentIndex + i) % healthyEndpoints.length;
       const endpoint = healthyEndpoints[idx];
       
-      if (this.hasCapacity(endpoint)) {
+      if (endpoint && this.hasCapacity(endpoint)) {
         this.currentIndex = (idx + 1) % healthyEndpoints.length;
         const pooled = this.connections.get(endpoint.url)!;
         pooled.lastUsed = nowMs();
@@ -125,7 +125,10 @@ export class RpcPool {
 
     // All endpoints at capacity, use the one with highest limit
     const endpoint = healthyEndpoints[0];
-    const pooled = this.connections.get(endpoint.url)!;
+    const pooled = endpoint ? this.connections.get(endpoint.url) : undefined;
+    if (!pooled) {
+      throw new Error('No RPC endpoints available');
+    }
     pooled.lastUsed = nowMs();
     pooled.requestCount++;
     return pooled;

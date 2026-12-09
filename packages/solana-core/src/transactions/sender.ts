@@ -84,7 +84,7 @@ export class TransactionSender implements ITransactionSender {
     const startTime = Date.now();
     
     // Get the latest blockhash for confirmation
-    const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash(commitment);
+    const { lastValidBlockHeight } = await this.connection.getLatestBlockhash(commitment);
 
     while (Date.now() - startTime < CONFIRMATION_TIMEOUT_MS) {
       // Check if blockhash is still valid

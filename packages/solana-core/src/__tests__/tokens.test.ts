@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { Connection, PublicKey } from '@solana/web3.js';
+import { Connection, Keypair, PublicKey } from '@solana/web3.js';
 import {
   getATA,
   toTokenAmount,
@@ -70,8 +70,8 @@ describe('Token Account Fetching', () => {
   it('should handle non-existent token account', async () => {
     const { getTokenAccount } = await import('../tokens/index.js');
     
-    // Random address that doesn't exist
-    const nonExistent = new PublicKey('11111111111111111111111111111111');
+    // A freshly generated key has no account on chain (unlike the system program id, which does)
+    const nonExistent = Keypair.generate().publicKey;
     const account = await getTokenAccount(connection, nonExistent);
     
     expect(account).toBeNull();

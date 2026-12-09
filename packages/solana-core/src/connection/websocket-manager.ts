@@ -32,12 +32,10 @@ export class WebSocketManager {
   private connection: Connection;
   private subscriptions: Map<number, Subscription> = new Map();
   private nextSubscriptionId: number = 1;
-  private reconnectAttempts: number = 0;
-  private readonly maxReconnectAttempts: number = 10;
   private isConnected: boolean = false;
 
   constructor(
-    private readonly endpoint: RpcEndpoint,
+    endpoint: RpcEndpoint,
     private readonly commitment: 'processed' | 'confirmed' | 'finalized' = 'confirmed'
   ) {
     const wsUrl = endpoint.wsUrl || endpoint.url.replace('https://', 'wss://').replace('http://', 'ws://');

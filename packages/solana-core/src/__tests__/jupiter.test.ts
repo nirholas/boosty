@@ -34,7 +34,7 @@ describe('JupiterClient', () => {
     expect(quote).toBeDefined();
     expect(quote.inputMint).toBe(TOKEN_MINTS.SOL);
     expect(quote.outputMint).toBe(TOKEN_MINTS.USDC);
-    expect(BigInt(quote.outputAmount)).toBeGreaterThan(0n);
+    expect(BigInt(quote.outAmount)).toBeGreaterThan(0n);
     expect(quote.routePlan).toBeDefined();
     expect(quote.routePlan.length).toBeGreaterThan(0);
   });
@@ -49,7 +49,8 @@ describe('JupiterClient', () => {
 
     expect(quote).toBeDefined();
     expect(quote.inputAmount).toBe(1);
-    expect(quote.outputAmount).toBeGreaterThan(0);
+    // USDC has 6 decimals: 1 SOL must quote as a plausible USD amount, not a 9-decimal scaled one
+    expect(quote.outputAmount).toBeGreaterThan(1);
     expect(quote.route).toBeDefined();
   });
 

@@ -61,21 +61,22 @@ export interface MeteoraPool extends BasePoolState {
 
 export type PoolState = RaydiumAmmPool | OrcaWhirlpool | MeteoraPool;
 
-// Layout offsets for Raydium AMM V4
+// Layout offsets for Raydium AMM V4 (LIQUIDITY_STATE_LAYOUT_V4, 752 bytes).
+// Every numeric field before the pubkeys is a u64, so the decimals and fee fields are 8-byte aligned.
 const RAYDIUM_OFFSETS = {
   status: 0,
-  baseDecimal: 11,
-  quoteDecimal: 12,
-  tradeFeeNumerator: 95,
-  tradeFeeDenominator: 103,
-  baseVault: 287,
-  quoteVault: 319,
-  baseMint: 351,
-  quoteMint: 383,
-  lpMint: 415,
-  openOrders: 447,
-  targetOrders: 543,
-  lpReserve: 671,
+  baseDecimal: 32,
+  quoteDecimal: 40,
+  tradeFeeNumerator: 144,
+  tradeFeeDenominator: 152,
+  baseVault: 336,
+  quoteVault: 368,
+  baseMint: 400,
+  quoteMint: 432,
+  lpMint: 464,
+  openOrders: 496,
+  targetOrders: 592,
+  lpReserve: 720,
 };
 
 // Layout offsets for Orca Whirlpool
@@ -106,7 +107,7 @@ const METEORA_OFFSETS = {
 
 export function decodeRaydiumAmmPool(address: PublicKey, data: Buffer): RaydiumAmmPool | null {
   try {
-    if (data.length < 700) return null;
+    if (data.length < 752) return null;
 
     const status = data.readUInt8(RAYDIUM_OFFSETS.status);
     const baseDecimal = data.readUInt8(RAYDIUM_OFFSETS.baseDecimal);
