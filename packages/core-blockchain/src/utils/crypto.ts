@@ -2,6 +2,7 @@ import * as bip39 from 'bip39';
 import { derivePath } from 'ed25519-hd-key';
 import nacl from 'tweetnacl';
 import bs58 from 'bs58';
+import { createRequire } from 'node:module';
 import { createCipheriv, createDecipheriv, randomBytes, scrypt as scryptCallback } from 'crypto';
 
 // Promisified scrypt with proper typing
@@ -79,8 +80,9 @@ export function deriveSolanaKeypair(
  * Standard ETH derivation path: m/44'/60'/0'/0/account
  */
 export function deriveEVMPrivateKey(seed: Buffer, accountIndex: number = 0): string {
-  // Using hdkey for EVM derivation
-  const HDKey = require('hdkey');
+  // hdkey ships no type declarations and is CommonJS, so load it through createRequire
+  // (a bare `require` does not exist in an ES module at runtime).
+  const HDKey = createRequire(import.meta.url)('hdkey');
   const hdkey = HDKey.fromMasterSeed(seed);
   const path = `m/44'/60'/0'/0/${accountIndex}`;
   const derived = hdkey.derive(path);
