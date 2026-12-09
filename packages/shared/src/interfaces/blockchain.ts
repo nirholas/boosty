@@ -1,5 +1,4 @@
 // Shared blockchain types - used by all packages
-import { PublicKey } from '@solana/web3.js';
 
 // ===========================================
 // NETWORK TYPES

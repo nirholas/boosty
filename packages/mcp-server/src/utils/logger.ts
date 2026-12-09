@@ -2,12 +2,12 @@
  * Logger utility using pino
  */
 
-import pino from 'pino';
+import { pino, type Logger } from 'pino';
 
 const level = process.env.LOG_LEVEL || 'info';
 const pretty = process.env.LOG_PRETTY === 'true';
 
-export const logger = pino({
+export const logger: Logger = pino({
   level,
   transport: pretty
     ? {
@@ -23,6 +23,6 @@ export const logger = pino({
   },
 });
 
-export function createChildLogger(name: string) {
+export function createChildLogger(name: string): Logger {
   return logger.child({ component: name });
 }

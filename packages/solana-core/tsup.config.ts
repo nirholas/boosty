@@ -11,7 +11,7 @@ export default defineConfig({
     'src/oracles/index.ts',
   ],
   format: ['esm'],
-  dts: true,
+  dts: { compilerOptions: { composite: false, incremental: false } },
   splitting: false,
   sourcemap: true,
   clean: true,

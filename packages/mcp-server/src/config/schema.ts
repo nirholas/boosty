@@ -4,7 +4,6 @@
  */
 
 import { z } from 'zod';
-import type { ServerConfig } from '../types.js';
 
 // ===========================================
 // CONFIGURATION SCHEMA
