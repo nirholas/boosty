@@ -47,18 +47,9 @@ export async function processBalanceTask(
     } | undefined;
 
     if (!walletManager?.getBalance) {
-      // Mock execution for testing
-      console.warn('Wallet manager not available, simulating balance check');
-
-      const result = await simulateBalanceCheck(payload);
-
-      return {
-        success: true,
-        data: {
-          ...result,
-          executionTime: Date.now() - startTime,
-        },
-      };
+      throw new Error(
+        'Wallet manager not configured: refusing to report balances that were not read from a wallet'
+      );
     }
 
     const result: BalanceResult = {
@@ -99,31 +90,6 @@ export async function processBalanceTask(
       error: err.message,
     };
   }
-}
-
-/**
- * Simulate a balance check for testing
- */
-async function simulateBalanceCheck(payload: BalancePayload): Promise<BalanceResult> {
-  // Simulate network delay
-  const delay = 100 + Math.random() * 300;
-  await new Promise((resolve) => setTimeout(resolve, delay));
-
-  const result: BalanceResult = {
-    walletId: payload.walletId,
-    solBalance: (Math.random() * 10 * 1e9).toFixed(0), // 0-10 SOL in lamports
-    tokenBalances: {},
-    timestamp: new Date(),
-  };
-
-  // Generate random token balances
-  if (payload.tokenMints) {
-    for (const mint of payload.tokenMints) {
-      result.tokenBalances[mint] = (Math.random() * 1e6).toFixed(0);
-    }
-  }
-
-  return result;
 }
 
 /**
