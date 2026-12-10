@@ -112,6 +112,8 @@ export class X402PaymentService {
   private resourceServer: any = null;
   private facilitatorClient: any = null;
   private initialized: boolean = false;
+  /** Why the x402 SDK last failed to load. Paid calls are refused while this is set. */
+  private initError: string | null = null;
 
   // Analytics tracking
   private analytics: PaymentAnalytics = {
@@ -203,11 +205,21 @@ export class X402PaymentService {
       }
 
       this.initialized = true;
+      this.initError = null;
       logger.info('x402 SDK initialized successfully');
     } catch (error) {
-      logger.warn({ error }, 'x402 SDK not available - payments disabled');
-      this.config.enabled = false;
+      // Fail closed: keep payments enforced and refuse paid calls until the SDK
+      // loads. The next paid call retries initialization.
+      this.resourceServer = null;
+      this.facilitatorClient = null;
+      this.initError = error instanceof Error ? error.message : String(error);
+      logger.error({ error }, 'x402 SDK failed to load - paid tool calls are refused until it loads');
     }
+  }
+
+  /** The reason paid calls are refused because the SDK is not loaded. */
+  private sdkUnavailableReason(): string {
+    return `x402 SDK unavailable: ${this.initError ?? 'not initialized'}`;
   }
 
   /**
@@ -304,8 +316,9 @@ export class X402PaymentService {
     await this.initializeX402();
 
     if (!this.resourceServer) {
-      logger.warn('x402 not initialized, allowing request');
-      return { isValid: true };
+      const invalidReason = this.sdkUnavailableReason();
+      this.emitEvent({ type: 'payment_failed', tool: toolName, error: invalidReason, timestamp: new Date() });
+      return { isValid: false, invalidReason };
     }
 
     try {
@@ -420,7 +433,8 @@ export class X402PaymentService {
     await this.initializeX402();
 
     if (!this.resourceServer) {
-      return { success: true };
+      this.trackFailedPayment();
+      return { success: false, error: this.sdkUnavailableReason() };
     }
 
     try {

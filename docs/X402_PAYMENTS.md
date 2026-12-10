@@ -165,9 +165,10 @@ const result = await x402Client.post('/tool/execute_swap', {
 ## Security Considerations
 
 1. **Payment Verification**: All payments are verified through the x402 facilitator before tool execution
-2. **Atomic Settlement**: Payments are settled only after successful tool execution
-3. **Rate Limiting**: Payment gating works alongside rate limiting
-4. **Audit Logging**: All paid tool calls are logged with payment details
+2. **Settlement before release**: Payments are settled after the tool runs, and the tool output is returned only when settlement succeeds. If settlement fails (after retries), the call returns an error and the output is withheld
+3. **Fail closed**: If the x402 SDK cannot be loaded or the facilitator is unreachable, paid tool calls are refused. Payment enforcement is never switched off by an error; the SDK load is retried on the next paid call. Only leaving `X402_PAY_TO_ADDRESS` unset disables payments
+4. **Rate Limiting**: Payment gating works alongside rate limiting
+5. **Audit Logging**: All paid tool calls are logged with payment details
 
 ## Testing
 
