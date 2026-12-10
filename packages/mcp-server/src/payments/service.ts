@@ -15,6 +15,7 @@ import type {
   PaymentEventHandler,
   PaymentNetwork,
 } from './types.js';
+import { randomUUID } from 'node:crypto';
 import { getToolPrice, parsePrice } from './config.js';
 import { logger } from '../utils/logger.js';
 
@@ -566,7 +567,7 @@ export class X402PaymentService {
    * Generate unique session ID
    */
   private generateSessionId(): string {
-    return `x402_${Date.now()}_${Math.random().toString(36).substring(2, 15)}`;
+    return `x402_${randomUUID()}`;
   }
 
   /**
