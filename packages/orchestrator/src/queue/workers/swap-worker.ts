@@ -54,39 +54,9 @@ export async function processSwapTask(
     } | undefined;
 
     if (!tradingEngine?.executeSwap) {
-      // Mock execution for testing without trading engine
-      console.warn('Trading engine not available, simulating swap');
-      
-      await simulateSwap(payload);
-
-      // Record trade
-      const tradeRecord: TradeRecord = {
-        id: uuidv4(),
-        botId: payload.botId,
-        walletId: payload.walletId,
-        campaignId: task.campaignId,
-        tokenMint: payload.tokenMint,
-        type: payload.direction,
-        amount: BigInt(payload.amount),
-        price: 0.001, // Mock price
-        fees: 5000n, // Mock fee
-        signature: `mock-${uuidv4().slice(0, 8)}`,
-        timestamp: new Date(),
-        success: true,
-      };
-
-      context.metricsCollector.recordTrade(tradeRecord);
-
-      return {
-        success: true,
-        data: {
-          signature: tradeRecord.signature,
-          amountIn: payload.amount,
-          amountOut: (BigInt(payload.amount) * 99n / 100n).toString(),
-          fee: '5000',
-          executionTime: Date.now() - startTime,
-        },
-      };
+      throw new Error(
+        'Trading engine not configured: refusing to report a swap that was never sent to the chain'
+      );
     }
 
     // Execute actual swap
@@ -153,20 +123,6 @@ export async function processSwapTask(
       success: false,
       error: err.message,
     };
-  }
-}
-
-/**
- * Simulate a swap for testing
- */
-async function simulateSwap(_payload: SwapPayload): Promise<void> {
-  // Simulate network delay
-  const delay = 500 + Math.random() * 1500;
-  await new Promise((resolve) => setTimeout(resolve, delay));
-
-  // Simulate occasional failures (5% failure rate)
-  if (Math.random() < 0.05) {
-    throw new Error('Simulated transaction failure');
   }
 }
 

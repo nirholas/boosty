@@ -60,22 +60,9 @@ export async function processTransferTask(
     }
 
     if (!walletManager?.transfer) {
-      // Mock execution for testing
-      console.warn('Wallet manager not available, simulating transfer');
-
-      await simulateTransfer(payload);
-
-      return {
-        success: true,
-        data: {
-          signature: `mock-transfer-${Date.now().toString(36)}`,
-          from: payload.fromWalletId,
-          to: toAddress,
-          amount: payload.amount,
-          tokenMint: payload.tokenMint ?? 'SOL',
-          executionTime: Date.now() - startTime,
-        },
-      };
+      throw new Error(
+        'Wallet manager not configured: refusing to report a transfer that was never sent to the chain'
+      );
     }
 
     // Execute actual transfer
@@ -104,20 +91,6 @@ export async function processTransferTask(
       success: false,
       error: err.message,
     };
-  }
-}
-
-/**
- * Simulate a transfer for testing
- */
-async function simulateTransfer(_payload: TransferPayload): Promise<void> {
-  // Simulate network delay
-  const delay = 300 + Math.random() * 700;
-  await new Promise((resolve) => setTimeout(resolve, delay));
-
-  // Simulate occasional failures (2% failure rate)
-  if (Math.random() < 0.02) {
-    throw new Error('Simulated transfer failure');
   }
 }
 
