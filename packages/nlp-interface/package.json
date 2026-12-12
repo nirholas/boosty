@@ -42,7 +42,7 @@
     "@types/compression": "^1.8.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^4.17.25",
-    "@types/node": "^20.19.43",
+    "@types/node": "^26.6.11",
     "@types/uuid": "^9.0.8",
     "tsup": "^8.5.1",
     "tsx": "^4.23.5",

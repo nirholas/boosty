@@ -62,7 +62,7 @@
   },
   "devDependencies": {
     "@types/bs58": "^4.0.4",
-    "@types/node": "^20.19.43",
+    "@types/node": "^26.6.11",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
     "vitest": "^4.1.11"

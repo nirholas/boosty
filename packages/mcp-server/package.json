@@ -54,7 +54,7 @@
     "@x402/svm": "^2.20.0"
   },
   "devDependencies": {
-    "@types/node": "^20.19.43",
+    "@types/node": "^26.6.11",
     "@types/pg": "^8.20.3",
     "ts-node": "^10.9.2",
     "tsup": "^8.5.1",
