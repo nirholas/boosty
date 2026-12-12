@@ -54,7 +54,7 @@
     "bs58": "^5.0.0",
     "decimal.js": "^10.6.0",
     "node-cache": "^5.1.2",
-    "p-retry": "^6.2.1",
+    "p-retry": "^9.0.0",
     "ws": "^8.21.2"
   },
   "devDependencies": {

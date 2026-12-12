@@ -57,7 +57,7 @@
     "bs58": "^5.0.0",
     "jito-ts": "^4.2.1",
     "node-cache": "^5.1.2",
-    "p-retry": "^6.2.1",
+    "p-retry": "^9.0.0",
     "winston": "^3.19.0"
   },
   "devDependencies": {
