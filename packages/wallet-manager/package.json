@@ -24,7 +24,7 @@
   "dependencies": {
     "@boosty/mcp-shared": "workspace:*",
     "@solana/spl-token": "^0.4.15",
-    "@solana/web3.js": "^1.98.4",
+    "@solana/web3.js": "^3.2.1",
     "bip39": "^3.1.0",
     "bs58": "^5.0.0",
     "drizzle-orm": "^0.45.2",
