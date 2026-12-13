@@ -3,7 +3,7 @@ version: '3.8'
 services:
   # PostgreSQL Database
   postgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: defi-postgres
     restart: unless-stopped
     environment:
