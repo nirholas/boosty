@@ -49,7 +49,7 @@
     "@pump-fun/pump-sdk": "^4.0.0",
     "@pump-fun/pump-swap-sdk": "^2.1.0",
     "@solana/spl-token": "^0.4.15",
-    "@solana/web3.js": "^1.98.4",
+    "@solana/web3.js": "^3.2.1",
     "bn.js": "^5.2.2",
     "bs58": "^5.0.0",
     "decimal.js": "^10.6.0",
