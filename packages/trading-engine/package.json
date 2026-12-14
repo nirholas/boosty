@@ -45,7 +45,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@coral-xyz/anchor": "^0.29.0",
+    "@coral-xyz/anchor": "^0.32.1",
     "@pump-fun/pump-sdk": "^4.0.0",
     "@pump-fun/pump-swap-sdk": "^2.1.0",
     "@solana/spl-token": "^0.4.15",
@@ -55,7 +55,7 @@
     "decimal.js": "^10.6.0",
     "node-cache": "^5.1.2",
     "p-retry": "^9.0.0",
-    "ws": "^8.21.2"
+    "ws": "^8.23.2"
   },
   "devDependencies": {
     "@types/bn.js": "^5.1.6",
