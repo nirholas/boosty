@@ -632,7 +632,7 @@ importers:
         version: 5.0.0
       drizzle-orm:
         specifier: ^0.45.2
-        version: 0.45.4(@types/pg@8.23.1)(pg@8.23.1)(postgres@3.4.10)
+        version: 0.45.4(@types/pg@8.23.1)(pg@8.23.1)(postgres@4.3.0)
       ed25519-hd-key:
         specifier: ^2.0.0
         version: 2.0.0
@@ -643,8 +643,8 @@ importers:
         specifier: ^8.21.0
         version: 8.21.0
       postgres:
-        specifier: ^3.4.9
-        version: 3.4.10
+        specifier: ^4.3.0
+        version: 4.3.0
       tweetnacl:
         specifier: ^1.0.3
         version: 1.0.3
@@ -2909,7 +2909,7 @@ packages:
       '@solana/spl-token': 0.4.15(@solana/web3.js@1.99.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3)
       '@solana/web3.js': 1.99.0(typescript@5.9.3)
     optionalDependencies:
-      '@rollup/rollup-linux-x64-gnu': 4.70.2
+      '@rollup/rollup-linux-x64-gnu': 4.71.0
     transitivePeerDependencies:
       - bufferutil
       - encoding
@@ -3320,8 +3320,8 @@ packages:
     dev: true
     optional: true
 
-  /@rollup/rollup-linux-x64-gnu@4.70.2:
-    resolution: {integrity: sha512-CSinGpzV571qR8QVGzfWCcI2HTuy6iIA/xyJslHbaG10Cv4nD7aGklxLwJNozEmE6kxe2zPsKp1MC2HTW73meA==}
+  /@rollup/rollup-linux-x64-gnu@4.71.0:
+    resolution: {integrity: sha512-Y3yEqIAo53y1Qgg/r94kBSVxIfbBwS/sGbnJ+sOS0yk75td9nLxASu0b78zUnhCrB3QlnjWOci+DqtMj/MbGYQ==}
     cpu: [x64]
     os: [linux]
     requiresBuild: true
@@ -6307,7 +6307,7 @@ packages:
       tsx: 4.23.15
     dev: true
 
-  /drizzle-orm@0.45.4(@types/pg@8.23.1)(pg@8.23.1)(postgres@3.4.10):
+  /drizzle-orm@0.45.4(@types/pg@8.23.1)(pg@8.23.1)(postgres@4.3.0):
     resolution: {integrity: sha512-NiM1YZpJ2UxyeE67DpDDZ+Tsw4YLX3trSlkNT7Tm9eKoUNb1LvaAaQzXgYQsWs+AQ9TUmmwMmBOCXuqqxUWKKQ==}
     peerDependencies:
       '@aws-sdk/client-rds-data': '>=3'
@@ -6404,7 +6404,7 @@ packages:
     dependencies:
       '@types/pg': 8.23.1
       pg: 8.23.1
-      postgres: 3.4.10
+      postgres: 4.3.0
     dev: false
 
   /dunder-proto@1.0.1:
@@ -9288,9 +9288,9 @@ packages:
     dependencies:
       xtend: 4.0.2
 
-  /postgres@3.4.10:
-    resolution: {integrity: sha512-BqCyGqTstLoPKOVRaSRpMfxqyLo7vT0Emnj2w+qUBXoMotWHHj9Vau7+7zYkqaY6OgNAJHGxo59OrcUnOqqJnQ==}
-    engines: {node: '>=12'}
+  /postgres@4.3.0:
+    resolution: {integrity: sha512-szNqTXEd4J7oYteLv420B2uDz1dVciUuS15aLjiJUdLma3vRpgxXJgX6cbYiAK8BfLmSwhhdnqe8xgC5Dsuy2w==}
+    engines: {node: '>=18'}
     dev: false
 
   /prelude-ls@1.2.1:
