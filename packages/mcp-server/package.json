@@ -38,7 +38,7 @@
     "@boosty/mcp-wallet-manager": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.32.0",
     "@solana/web3.js": "^1.98.4",
-    "commander": "^12.1.0",
+    "commander": "^15.1.0",
     "dotenv": "^16.6.1",
     "fastify": "^5.12.5",
     "ioredis": "^5.11.1",
