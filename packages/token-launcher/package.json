@@ -24,7 +24,7 @@
     "@boosty/mcp-shared": "workspace:*",
     "@boosty/mcp-wallet-manager": "workspace:*",
     "@metaplex-foundation/mpl-token-metadata": "^4.0.0",
-    "@metaplex-foundation/umi": "^0.9.2",
+    "@metaplex-foundation/umi": "^1.6.0",
     "@metaplex-foundation/umi-bundle-defaults": "^1.6.0",
     "@pump-fun/pump-sdk": "^4.0.0",
     "@pump-fun/pump-swap-sdk": "^2.1.0",
