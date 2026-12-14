@@ -434,13 +434,13 @@ importers:
         version: 0.32.1(typescript@5.9.3)
       '@metaplex-foundation/mpl-token-metadata':
         specifier: ^4.0.0
-        version: 4.0.0(@metaplex-foundation/umi@0.9.2)
+        version: 4.0.0(@metaplex-foundation/umi@1.6.0)
       '@metaplex-foundation/umi':
-        specifier: ^0.9.2
-        version: 0.9.2
+        specifier: ^1.6.0
+        version: 1.6.0
       '@metaplex-foundation/umi-bundle-defaults':
         specifier: ^1.6.0
-        version: 1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0)
+        version: 1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0)
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.0
         version: 1.32.2(zod@4.6.7)
@@ -495,13 +495,13 @@ importers:
         version: link:../wallet-manager
       '@metaplex-foundation/mpl-token-metadata':
         specifier: ^4.0.0
-        version: 4.0.0(@metaplex-foundation/umi@0.9.2)
+        version: 4.0.0(@metaplex-foundation/umi@1.6.0)
       '@metaplex-foundation/umi':
-        specifier: ^0.9.2
-        version: 0.9.2
+        specifier: ^1.6.0
+        version: 1.6.0
       '@metaplex-foundation/umi-bundle-defaults':
         specifier: ^1.6.0
-        version: 1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0)
+        version: 1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0)
       '@pump-fun/pump-sdk':
         specifier: ^4.0.0
         version: 4.3.1(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3)
@@ -2379,174 +2379,174 @@ packages:
     resolution: {integrity: sha512-iUKgm52T8HOE/makSxjqoWhe95ZJA1/G1sYsGev2JDKUSS14KAgg1LHb+Ba+IPow0xflbnSkOsZcO08C7w1gYw==}
     dev: false
 
-  /@metaplex-foundation/mpl-token-metadata@4.0.0(@metaplex-foundation/umi@0.9.2):
+  /@metaplex-foundation/mpl-token-metadata@4.0.0(@metaplex-foundation/umi@1.6.0):
     resolution: {integrity: sha512-LEHu0JbJ6rNRhYZLG3EqBd5B8MrdqlHiJMhKan19BzBYozM0HfwPv1GN+LstXvnCgzWikrulnDdyI/MH5gqvXw==}
     peerDependencies:
       '@metaplex-foundation/umi': '>= 0.8.2 <= 1'
     dependencies:
-      '@metaplex-foundation/mpl-toolbox': 0.12.0(@metaplex-foundation/umi@0.9.2)
-      '@metaplex-foundation/umi': 0.9.2
+      '@metaplex-foundation/mpl-toolbox': 0.12.0(@metaplex-foundation/umi@1.6.0)
+      '@metaplex-foundation/umi': 1.6.0
     dev: false
 
-  /@metaplex-foundation/mpl-toolbox@0.12.0(@metaplex-foundation/umi@0.9.2):
+  /@metaplex-foundation/mpl-toolbox@0.12.0(@metaplex-foundation/umi@1.6.0):
     resolution: {integrity: sha512-Ar5OITCzsIWFCTD8W+5NdkaAkHGp79Hh96FI2xMu1qqTh2JvnXc+fEFs7u8AzUJf5YurT4Yhacm+UW8R+x3ztQ==}
     peerDependencies:
       '@metaplex-foundation/umi': '>= 0.8.2 <= 1'
     dependencies:
-      '@metaplex-foundation/umi': 0.9.2
+      '@metaplex-foundation/umi': 1.6.0
     dev: false
 
-  /@metaplex-foundation/umi-bundle-defaults@1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0):
+  /@metaplex-foundation/umi-bundle-defaults@1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0):
     resolution: {integrity: sha512-XiqlvHWW/vI9ycGfIqy2dPMxqjD7MIuJHcg/4bOLQr7yMGSdSUenXvF+hbFd2HiYYGxGt7U3Q4Uq48is+IhiRQ==}
     peerDependencies:
       '@metaplex-foundation/umi': ^1.6.0
       '@solana/web3.js': ^1.99.0
     dependencies:
-      '@metaplex-foundation/umi': 0.9.2
-      '@metaplex-foundation/umi-downloader-http': 1.6.0(@metaplex-foundation/umi@0.9.2)
-      '@metaplex-foundation/umi-eddsa-web3js': 1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0)
-      '@metaplex-foundation/umi-http-fetch': 1.6.0(@metaplex-foundation/umi@0.9.2)
-      '@metaplex-foundation/umi-program-repository': 1.6.0(@metaplex-foundation/umi@0.9.2)
-      '@metaplex-foundation/umi-rpc-chunk-get-accounts': 1.6.0(@metaplex-foundation/umi@0.9.2)
-      '@metaplex-foundation/umi-rpc-web3js': 1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0)
-      '@metaplex-foundation/umi-serializer-data-view': 1.6.0(@metaplex-foundation/umi@0.9.2)
-      '@metaplex-foundation/umi-transaction-factory-web3js': 1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0)
+      '@metaplex-foundation/umi': 1.6.0
+      '@metaplex-foundation/umi-downloader-http': 1.6.0(@metaplex-foundation/umi@1.6.0)
+      '@metaplex-foundation/umi-eddsa-web3js': 1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0)
+      '@metaplex-foundation/umi-http-fetch': 1.6.0(@metaplex-foundation/umi@1.6.0)
+      '@metaplex-foundation/umi-program-repository': 1.6.0(@metaplex-foundation/umi@1.6.0)
+      '@metaplex-foundation/umi-rpc-chunk-get-accounts': 1.6.0(@metaplex-foundation/umi@1.6.0)
+      '@metaplex-foundation/umi-rpc-web3js': 1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0)
+      '@metaplex-foundation/umi-serializer-data-view': 1.6.0(@metaplex-foundation/umi@1.6.0)
+      '@metaplex-foundation/umi-transaction-factory-web3js': 1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0)
       '@solana/web3.js': 1.99.0(typescript@5.9.3)
     transitivePeerDependencies:
       - encoding
     dev: false
 
-  /@metaplex-foundation/umi-downloader-http@1.6.0(@metaplex-foundation/umi@0.9.2):
+  /@metaplex-foundation/umi-downloader-http@1.6.0(@metaplex-foundation/umi@1.6.0):
     resolution: {integrity: sha512-Kk27iWw0zY2UYR1kRYZWhsoksuYVmqaaNjr5r2nt8tdusOY7pEcpULyo9qgdPtrv7dOwBbCmKZccPfeNRRVPUg==}
     peerDependencies:
       '@metaplex-foundation/umi': ^1.6.0
     dependencies:
-      '@metaplex-foundation/umi': 0.9.2
+      '@metaplex-foundation/umi': 1.6.0
     dev: false
 
-  /@metaplex-foundation/umi-eddsa-web3js@1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0):
+  /@metaplex-foundation/umi-eddsa-web3js@1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0):
     resolution: {integrity: sha512-B8/RlJpiqmjlblohVN/34Saik0lQ1tsrJ3njUSwss6ZNDVyRzfYf89+G/jin9GgaE4V845dZ/vK9cftulKLSSw==}
     peerDependencies:
       '@metaplex-foundation/umi': ^1.6.0
       '@solana/web3.js': ^1.99.0
     dependencies:
-      '@metaplex-foundation/umi': 0.9.2
-      '@metaplex-foundation/umi-web3js-adapters': 1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0)
+      '@metaplex-foundation/umi': 1.6.0
+      '@metaplex-foundation/umi-web3js-adapters': 1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0)
       '@noble/curves': 1.9.7
       '@solana/web3.js': 1.99.0(typescript@5.9.3)
       yaml: 2.9.1
     dev: false
 
-  /@metaplex-foundation/umi-http-fetch@1.6.0(@metaplex-foundation/umi@0.9.2):
+  /@metaplex-foundation/umi-http-fetch@1.6.0(@metaplex-foundation/umi@1.6.0):
     resolution: {integrity: sha512-ZOQ4XCoyxPg+yQ4qlAnh+08LfIR4622SQGrvyn/ReVCtA8pj96QzH0MzIQjk7DxFAbPKHyWWlBcPsI9KRZhzNw==}
     peerDependencies:
       '@metaplex-foundation/umi': ^1.6.0
     dependencies:
-      '@metaplex-foundation/umi': 0.9.2
+      '@metaplex-foundation/umi': 1.6.0
       node-fetch: 2.7.0
     transitivePeerDependencies:
       - encoding
     dev: false
 
-  /@metaplex-foundation/umi-options@0.8.9:
-    resolution: {integrity: sha512-jSQ61sZMPSAk/TXn8v8fPqtz3x8d0/blVZXLLbpVbo2/T5XobiI6/MfmlUosAjAUaQl6bHRF8aIIqZEFkJiy4A==}
+  /@metaplex-foundation/umi-options@1.6.0:
+    resolution: {integrity: sha512-kFamaTg/MDXKLP9XsSvIw66hQ0fVOR4a63iaZtXJCoFuCoxTRQZAHu7S6tVDbeIIGaqB0gO6qYX0RSjxluXhQQ==}
     dev: false
 
-  /@metaplex-foundation/umi-program-repository@1.6.0(@metaplex-foundation/umi@0.9.2):
+  /@metaplex-foundation/umi-program-repository@1.6.0(@metaplex-foundation/umi@1.6.0):
     resolution: {integrity: sha512-4u9+gIR31o9WfSRWYgkpAugDjMiV0HkAHPhT+eT3hiYbHIW6w9ygAhrS6yHshU5dApOGFV+5mfdEdLl1mBJycg==}
     peerDependencies:
       '@metaplex-foundation/umi': ^1.6.0
     dependencies:
-      '@metaplex-foundation/umi': 0.9.2
+      '@metaplex-foundation/umi': 1.6.0
     dev: false
 
-  /@metaplex-foundation/umi-public-keys@0.8.9:
-    resolution: {integrity: sha512-CxMzN7dgVGOq9OcNCJe2casKUpJ3RmTVoOvDFyeoTQuK+vkZ1YSSahbqC1iGuHEtKTLSjtWjKvUU6O7zWFTw3Q==}
+  /@metaplex-foundation/umi-public-keys@1.6.0:
+    resolution: {integrity: sha512-RzTi8WkjTOB40LPL/4162bSb6p6vknlJj56JLaiMXsfzkshhxRb+LpuWjI6zm/IGXlpGaFLQrkIos0BT6FzBAA==}
     dependencies:
-      '@metaplex-foundation/umi-serializers-encodings': 0.8.9
+      '@metaplex-foundation/umi-serializers-encodings': 1.6.0
     dev: false
 
-  /@metaplex-foundation/umi-rpc-chunk-get-accounts@1.6.0(@metaplex-foundation/umi@0.9.2):
+  /@metaplex-foundation/umi-rpc-chunk-get-accounts@1.6.0(@metaplex-foundation/umi@1.6.0):
     resolution: {integrity: sha512-j05YNi1VeQwXIrYv5nF1yYz9JTqrR87HXDTp5JmJlhw9DebuKl1j1BQBA9NAEY6hfEfmeDgR5aFa8grmuu3muQ==}
     peerDependencies:
       '@metaplex-foundation/umi': ^1.6.0
     dependencies:
-      '@metaplex-foundation/umi': 0.9.2
+      '@metaplex-foundation/umi': 1.6.0
     dev: false
 
-  /@metaplex-foundation/umi-rpc-web3js@1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0):
+  /@metaplex-foundation/umi-rpc-web3js@1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0):
     resolution: {integrity: sha512-Dl+yP9EbNNeZ/1J5Nd+0HfoxV+N6B5pOfC8KO2G+rP7g441X+MvRnBIW3d2dmmmaBnQJSOyegcetKsWeNr6l7g==}
     peerDependencies:
       '@metaplex-foundation/umi': ^1.6.0
       '@solana/web3.js': ^1.99.0
     dependencies:
-      '@metaplex-foundation/umi': 0.9.2
-      '@metaplex-foundation/umi-web3js-adapters': 1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0)
+      '@metaplex-foundation/umi': 1.6.0
+      '@metaplex-foundation/umi-web3js-adapters': 1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0)
       '@solana/web3.js': 1.99.0(typescript@5.9.3)
     dev: false
 
-  /@metaplex-foundation/umi-serializer-data-view@1.6.0(@metaplex-foundation/umi@0.9.2):
+  /@metaplex-foundation/umi-serializer-data-view@1.6.0(@metaplex-foundation/umi@1.6.0):
     resolution: {integrity: sha512-ejRTWfyYCzkRg58e96wiZVjP1uooDuxliyQyR7cpXF1VWsoiwincys9J9VMSr+P9DtU6B3LyyiS72kqcqNyJ8w==}
     peerDependencies:
       '@metaplex-foundation/umi': ^1.6.0
     dependencies:
-      '@metaplex-foundation/umi': 0.9.2
+      '@metaplex-foundation/umi': 1.6.0
     dev: false
 
-  /@metaplex-foundation/umi-serializers-core@0.8.9:
-    resolution: {integrity: sha512-WT82tkiYJ0Qmscp7uTj1Hz6aWQPETwaKLAENAUN5DeWghkuBKtuxyBKVvEOuoXerJSdhiAk0e8DWA4cxcTTQ/w==}
+  /@metaplex-foundation/umi-serializers-core@1.6.0:
+    resolution: {integrity: sha512-5AJvEK4j9oAjRtrjBcNdDYzY7opYVKVlblFwcMp0GHM+xB3/OMW6UpeuZPk6sHDbhQArFpFycpBqRT9heE6w4Q==}
     dev: false
 
-  /@metaplex-foundation/umi-serializers-encodings@0.8.9:
-    resolution: {integrity: sha512-N3VWLDTJ0bzzMKcJDL08U3FaqRmwlN79FyE4BHj6bbAaJ9LEHjDQ9RJijZyWqTm0jE7I750fU7Ow5EZL38Xi6Q==}
+  /@metaplex-foundation/umi-serializers-encodings@1.6.0:
+    resolution: {integrity: sha512-ZZSnbsVJOABJcopQzTTU6Ek99O9tJItkoq+nb/EtDOkzQGhtfQjxpgnoKbgoGnguwbQNuvgM41sPRHHmL0XMig==}
     dependencies:
-      '@metaplex-foundation/umi-serializers-core': 0.8.9
+      '@metaplex-foundation/umi-serializers-core': 1.6.0
     dev: false
 
-  /@metaplex-foundation/umi-serializers-numbers@0.8.9:
-    resolution: {integrity: sha512-NtBf1fnVNQJHFQjLFzRu2i9GGnigb9hOm/Gfrk628d0q0tRJB7BOM3bs5C61VAs7kJs4yd+pDNVAERJkknQ7Lg==}
+  /@metaplex-foundation/umi-serializers-numbers@1.6.0:
+    resolution: {integrity: sha512-pr48YJoCv6sow/j24jelUfq0zkxK5FQeQEG9FFycRdL/SXVBV6A+dOCVwt7lr7FPTHoftjoJcFCgBufI6mbbbw==}
     dependencies:
-      '@metaplex-foundation/umi-serializers-core': 0.8.9
+      '@metaplex-foundation/umi-serializers-core': 1.6.0
     dev: false
 
-  /@metaplex-foundation/umi-serializers@0.9.0:
-    resolution: {integrity: sha512-hAOW9Djl4w4ioKeR4erDZl5IG4iJdP0xA19ZomdaCbMhYAAmG/FEs5khh0uT2mq53/MnzWcXSUPoO8WBN4Q+Vg==}
+  /@metaplex-foundation/umi-serializers@1.6.0:
+    resolution: {integrity: sha512-O0lPPjJGdOx5uxlE/BASErtLonD7BoMi5a0QIazRGAJzaApq/0Nup4QT9oGOPuhE1zncxhhK/rTAfNAqYoA2ng==}
     dependencies:
-      '@metaplex-foundation/umi-options': 0.8.9
-      '@metaplex-foundation/umi-public-keys': 0.8.9
-      '@metaplex-foundation/umi-serializers-core': 0.8.9
-      '@metaplex-foundation/umi-serializers-encodings': 0.8.9
-      '@metaplex-foundation/umi-serializers-numbers': 0.8.9
+      '@metaplex-foundation/umi-options': 1.6.0
+      '@metaplex-foundation/umi-public-keys': 1.6.0
+      '@metaplex-foundation/umi-serializers-core': 1.6.0
+      '@metaplex-foundation/umi-serializers-encodings': 1.6.0
+      '@metaplex-foundation/umi-serializers-numbers': 1.6.0
     dev: false
 
-  /@metaplex-foundation/umi-transaction-factory-web3js@1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0):
+  /@metaplex-foundation/umi-transaction-factory-web3js@1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0):
     resolution: {integrity: sha512-ybV7up3/bOfhtDoNlnzbmioqZ5/oyLA23LmUS+u9+VhWIqEw8gvbDcJr3nvN5pfV5kT/aPGyQe8UhjWqSEKTuQ==}
     peerDependencies:
       '@metaplex-foundation/umi': ^1.6.0
       '@solana/web3.js': ^1.99.0
     dependencies:
-      '@metaplex-foundation/umi': 0.9.2
-      '@metaplex-foundation/umi-web3js-adapters': 1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0)
+      '@metaplex-foundation/umi': 1.6.0
+      '@metaplex-foundation/umi-web3js-adapters': 1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0)
       '@solana/web3.js': 1.99.0(typescript@5.9.3)
     dev: false
 
-  /@metaplex-foundation/umi-web3js-adapters@1.6.0(@metaplex-foundation/umi@0.9.2)(@solana/web3.js@1.99.0):
+  /@metaplex-foundation/umi-web3js-adapters@1.6.0(@metaplex-foundation/umi@1.6.0)(@solana/web3.js@1.99.0):
     resolution: {integrity: sha512-9gqyxi1LORSvDTD8CDAD5Q+O+ehby/OIgRY0/845OM0w3f5SpzAp5BTegzRkJUjsd/H9XsIn/8UZt7meNfEfnQ==}
     peerDependencies:
       '@metaplex-foundation/umi': ^1.6.0
       '@solana/web3.js': ^1.99.0
     dependencies:
-      '@metaplex-foundation/umi': 0.9.2
+      '@metaplex-foundation/umi': 1.6.0
       '@solana/web3.js': 1.99.0(typescript@5.9.3)
       buffer: 6.0.3
     dev: false
 
-  /@metaplex-foundation/umi@0.9.2:
-    resolution: {integrity: sha512-9i4Acm4pruQfJcpRrc2EauPBwkfDN0I9QTvJyZocIlKgoZwD6A6wH0PViH1AjOVG5CQCd1YI3tJd5XjYE1ElBw==}
+  /@metaplex-foundation/umi@1.6.0:
+    resolution: {integrity: sha512-zN6/mzMXB9zujqJTP4XMpBPKbZZcDw6rA3oPF42mvvb6BZxUOpL9hCylqozbiaF+b1Wz9R3tjnTAQ4wMtfFBEA==}
     dependencies:
-      '@metaplex-foundation/umi-options': 0.8.9
-      '@metaplex-foundation/umi-public-keys': 0.8.9
-      '@metaplex-foundation/umi-serializers': 0.9.0
+      '@metaplex-foundation/umi-options': 1.6.0
+      '@metaplex-foundation/umi-public-keys': 1.6.0
+      '@metaplex-foundation/umi-serializers': 1.6.0
     dev: false
 
   /@modelcontextprotocol/sdk@1.32.2(zod@4.6.7):
