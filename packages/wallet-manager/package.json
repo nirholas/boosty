@@ -39,7 +39,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/pg": "^8.20.3",
-    "@types/uuid": "^9.0.8",
+    "@types/uuid": "^11.0.0",
     "drizzle-kit": "^0.31.11",
     "ts-node": "^10.9.2",
     "tsup": "^9.0.0",
