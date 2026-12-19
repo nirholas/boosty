@@ -58,7 +58,7 @@
     "@types/pg": "^8.20.3",
     "ts-node": "^10.9.2",
     "tsup": "^9.0.0",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.11"
   },
   "engines": {
