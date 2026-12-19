@@ -40,12 +40,12 @@
     "@solana/web3.js": "^1.98.4",
     "commander": "^15.1.0",
     "dotenv": "^16.6.1",
-    "fastify": "^5.12.5",
+    "fastify": "^5.12.10",
     "ioredis": "^5.11.1",
     "pg": "^8.22.0",
     "pino": "^8.21.0",
     "pino-pretty": "^10.3.1",
-    "viem": "^2.58.12",
+    "viem": "^2.58.13",
     "zod": "^4.6.6"
   },
   "optionalDependencies": {

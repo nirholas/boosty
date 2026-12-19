@@ -30,7 +30,7 @@
     "hdkey": "^2.1.0",
     "pino": "^9.14.0",
     "tweetnacl": "^1.0.3",
-    "viem": "^2.58.12",
+    "viem": "^2.58.13",
     "zod": "^4.6.6"
   },
   "devDependencies": {
