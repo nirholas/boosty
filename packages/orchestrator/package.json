@@ -25,7 +25,7 @@
   "dependencies": {
     "@boosty/mcp-shared": "workspace:*",
     "@boosty/mcp-solana-core": "workspace:*",
-    "bullmq": "^5.81.3",
+    "bullmq": "^6.7.15",
     "eventemitter3": "^5.0.4",
     "ioredis": "^5.11.1",
     "node-cron": "^4.6.0",
