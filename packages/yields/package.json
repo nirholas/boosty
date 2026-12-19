@@ -22,7 +22,7 @@
     "@types/node": "^26.6.12",
     "jest": "^30.5.2",
     "ts-jest": "^29.4.12",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   },
   "files": [
     "dist",
