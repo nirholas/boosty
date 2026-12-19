@@ -41,7 +41,7 @@
     "commander": "^15.1.0",
     "dotenv": "^16.6.1",
     "fastify": "^5.12.5",
-    "ioredis": "^5.11.1",
+    "ioredis": "^6.2.0",
     "pg": "^8.22.0",
     "pino": "^8.21.0",
     "pino-pretty": "^10.3.1",
