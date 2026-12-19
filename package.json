@@ -30,7 +30,7 @@
     "@typescript-eslint/eslint-plugin": "^6.21.0",
     "@typescript-eslint/parser": "^6.21.0",
     "eslint": "^8.57.1",
-    "prettier": "^3.9.6",
+    "prettier": "^3.10.3",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.11"
